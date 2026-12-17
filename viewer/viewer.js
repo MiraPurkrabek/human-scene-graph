@@ -44,13 +44,28 @@ function addLabel(pos, text, cls, always = false) {
   labels.push({ el, pos: pos.clone(), always });
 }
 const v = new THREE.Vector3();
+const PRIO = { meas: 0, obj: 1, hum: 2, vir: 3 };
 function placeLabels() {
   const w = stage.clientWidth, h = stage.clientHeight;
-  for (const l of labels) {
+  const placed = [];
+  // measurements first, then objects, people and edits; later labels move down to avoid overlaps
+  const order = labels.slice().sort((a, b) => (PRIO[a.el.classList[1]] ?? 9) - (PRIO[b.el.classList[1]] ?? 9));
+  for (const l of order) {
     v.copy(l.pos).project(camera);
     const vis = (showLabels.on || l.always) && v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
     l.el.style.display = vis ? '' : 'none';
-    if (vis) l.el.style.transform = `translate(${(v.x * .5 + .5) * w}px, ${(-v.y * .5 + .5) * h}px) translate(-50%, -130%)`;
+    if (!vis) continue;
+    if (!l.size) l.size = [l.el.offsetWidth, l.el.offsetHeight];
+    const [lw, lh] = l.size;
+    const x = (v.x * .5 + .5) * w - lw / 2;
+    let y = (-v.y * .5 + .5) * h - lh * 1.3;
+    for (let k = 0; k < 6; k++) {
+      const hit = placed.find(r => x < r[0] + r[2] + 2 && x + lw + 2 > r[0] && y < r[1] + r[3] + 2 && y + lh + 2 > r[1]);
+      if (!hit) break;
+      y = hit[1] + hit[3] + 3;
+    }
+    placed.push([x, y, lw, lh]);
+    l.el.style.transform = `translate(${x}px, ${y}px)`;
   }
 }
 
