@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perception · Human-Scene Graph</title>
+<meta name="description" content="The off-the-shelf perception pipeline that builds Human-Scene Graph: 3D object detection, 3D human pose estimation, camera contributions and per-sequence performance.">
+<meta name="theme-color" content="#132A3A">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+  .det { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .det figure { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .det img { display: block; width: 100%; height: auto; }
+  .det figcaption { font-size: .8rem; color: var(--muted); padding: 6px 10px; border-top: 1px solid var(--line); }
+  .views { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .views img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+  @media (max-width: 680px) { .det { grid-template-columns: 1fr; } .views { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/img/mark.svg" alt=""><span><b>Human</b>-<i>Scene</i> Graph</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../">Overview</a>
+      <a href="../dataset/">Dataset</a>
+      <a href="../explorer/">Explorer</a>
+      <a href="../viewer/">3D viewer</a>
+      <a href="../method/">Method</a>
+      <a href="../results/">Results</a>
+      <a href="./">Perception</a>
+      <a href="../#cite">Cite</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap page-hero">
+  <div class="crumbs"><a href="../">Human-Scene Graph</a> / Perception</div>
+  <h1>Perception pipeline</h1>
+  <p class="lead">HSG is built with off-the-shelf models from RGB videos of two moving Aria glasses and their SLAM camera poses. The pipeline is modular: better perception plugs in and directly improves HSG, which the <a href="../results/#ablation">ground-truth ablations</a> show is where most of the remaining accuracy lies.</p>
+  <nav class="toc" aria-label="On this page"><a href="#objects">3D objects</a><a href="#humans">3D humans</a><a href="#cameras">Cameras</a><a href="#descriptions">Descriptions</a></nav>
+</div>
+
+<section class="section" id="objects">
+  <div class="wrap">
+    <div class="section-head"><div>
+      <span class="eyebrow">Supplement B.2</span>
+      <h2>3D object detection</h2>
+      <p>OWLv2 detects 2D boxes with a frozen 26-class vocabulary; Boxer lifts them to 3D using the SLAM point cloud; DINO-assisted NMS merges detections across time and cameras (appearance similarity ≥ 0.75 and yaw-box IoU ≥ 0.35 or centres ≤ 0.45 m), which limits graph size and ambiguity between referring phrases.</p>
+    </div></div>
+    <div class="flow" aria-label="Object pipeline">
+      <div class="node in"><b>RGB + SLAM</b><span>ego and exo Aria streams, semidense points</span></div><span class="arrow">→</span>
+      <div class="node"><b>OWLv2</b><span>open-vocabulary 2D boxes</span></div><span class="arrow">→</span>
+      <div class="node"><b>Boxer</b><span>lift 2D boxes to 3D</span></div><span class="arrow">→</span>
+      <div class="node"><b>DINO-NMS</b><span>merge across time and views</span></div><span class="arrow">→</span>
+      <div class="node out"><b>Object nodes</b><span>oriented 3D boxes + descriptions</span></div>
+    </div>
+    <p class="small muted mt-1">Fig. S7.</p>
+    <div class="callout mag mt-2"><p><strong>Recall is the problem, not localization.</strong> 185 of 344 eligible objects are matched overall (53.8%). Once an object is detected, its box is accurate: the median corner RMS is about 4% of the box diagonal.</p></div>
+    <div class="grid-2 mt-2">
+      <figure class="chart-card">
+        <header><h3>Eligible-object recall</h3><p>Fig. S8 · per sequence</p></header>
+        <div class="chart-body" id="recall"></div>
+        <div id="recall-table"></div>
+      </figure>
+      <figure class="chart-card">
+        <header><h3>Box accuracy</h3><p>Fig. S8 · median unordered-corner RMS, normalized by mean box diagonal (matches with error ≤ 0.20)</p></header>
+        <div class="chart-body" id="rms"></div>
+      </figure>
+    </div>
+    <h3 class="mt-3">Qualitative examples</h3>
+    <p class="muted">Fig. S17. Ground-truth boxes (only those eligible for questions), detections assigned to them, and other detections, for the first four sequences.</p>
+    <div class="det">
+      <figure><img src="../assets/img/detection-1.webp" width="901" height="580" loading="lazy" alt="3D detection example, sequence 1"><figcaption>Sequence 1</figcaption></figure>
+      <figure><img src="../assets/img/detection-2.webp" width="955" height="580" loading="lazy" alt="3D detection example, sequence 2"><figcaption>Sequence 2</figcaption></figure>
+      <figure><img src="../assets/img/detection-3.webp" width="1000" height="473" loading="lazy" alt="3D detection example, sequence 3"><figcaption>Sequence 3</figcaption></figure>
+      <figure><img src="../assets/img/detection-4.webp" width="1000" height="477" loading="lazy" alt="3D detection example, sequence 4"><figcaption>Sequence 4</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="humans">
+  <div class="wrap">
+    <div class="section-head"><div>
+      <span class="eyebrow">Supplement B.3</span>
+      <h2>3D human pose</h2>
+      <p>SAM 3.1 detects people and SAM-3D-Body reconstructs their bodies. Its metric predictions are noisy in placement, so skeletons are aligned to the scene along the optical axis using the known pose of the Aria glasses on the person's head; people without glasses are aligned with Pi3X depth instead. Views are merged and tracklets linked by temporal consistency, location and DINO appearance, which separates people in nearly identical motion-capture suits.</p>
+    </div></div>
+    <div class="flow hum" aria-label="Human pipeline">
+      <div class="node in"><b>RGB + camera poses</b><span>ego and exo</span></div><span class="arrow">→</span>
+      <div class="node"><b>SAM 3.1</b><span>detect people</span></div><span class="arrow">→</span>
+      <div class="node"><b>SAM-3D-Body</b><span>3D body per view</span></div><span class="arrow">→</span>
+      <div class="node"><b>Multi-view merge</b><span>within 3.3 body units</span></div><span class="arrow">→</span>
+      <div class="node"><b>H–S alignment</b><span>camera pose or Pi3X depth</span></div><span class="arrow">→</span>
+      <div class="node out"><b>Human nodes</b><span>tracked 30 Hz pose history</span></div>
+    </div>
+    <p class="small muted mt-1">Fig. S9.</p>
+    <figure class="chart-card mt-2">
+      <header><h3>Pose error per sequence</h3><p>Fig. S10 · MPJPE (mm) with Pi3X depth alignment, with the camera alignment used by HSG, and PA-MPJPE as a lower bound. Lower is better.</p></header>
+      <div class="chart-controls" id="pose-tog"></div>
+      <div class="chart-body" id="pose"></div>
+      <div id="pose-table"></div>
+    </figure>
+    <figure class="chart-card mt-2">
+      <header><h3>Pose coverage</h3><p>Fig. S10 · fraction of frames with a valid pose prediction</p></header>
+      <div class="chart-body" id="cov"></div>
+    </figure>
+    <p class="small muted mt-1">Camera alignment substantially reduces human–scene alignment error compared with depth alignment; the remaining gap to PA-MPJPE comes from wrong pose estimates.</p>
+  </div>
+</section>
+
+<section class="section" id="cameras">
+  <div class="wrap">
+    <div class="section-head"><div>
+      <span class="eyebrow">Table S12 · 1K</span>
+      <h2>Two cameras, complementary roles</h2>
+      <p>The exo view supplies most usable human pose; the ego view adds scene coverage (78.9% of full-HSG object groups versus 69.5% for exo-only). Exo-only even beats full HSG on human-only questions (34.8 vs 31.1%), because ego-view pose estimates are poor and degrade fusion.</p>
+    </div></div>
+    <figure class="chart-card">
+      <div class="chart-controls" id="cam-ctl"></div>
+      <div class="chart-body" id="cam"></div>
+      <div id="cam-table"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="section alt" id="descriptions">
+  <div class="wrap">
+    <div class="section-head"><div>
+      <span class="eyebrow">Supplement A.2</span>
+      <h2>Grounded object descriptions</h2>
+      <p>A VLM describes each object from sampled views. Descriptions are written first per object and then comparatively, against similar objects in the same sequence, so that each reference identifies one object. The same descriptions name objects in the questions.</p>
+    </div></div>
+    <div class="views">
+      <img src="../assets/img/describe-view-0.webp" width="700" height="700" loading="lazy" alt="Sampled view 1 of a bedside lamp">
+      <img src="../assets/img/describe-view-1.webp" width="700" height="700" loading="lazy" alt="Sampled view 2 of a bedside lamp">
+      <img src="../assets/img/describe-view-2.webp" width="700" height="700" loading="lazy" alt="Sampled view 3 of a bedside lamp">
+      <img src="../assets/img/describe-view-3.webp" width="700" height="700" loading="lazy" alt="Sampled view 4 of a bedside lamp">
+      <img src="../assets/img/describe-view-4.webp" width="700" height="700" loading="lazy" alt="Sampled view 5 of a bedside lamp">
+    </div>
+    <p class="small muted mt-1">Fig. S2. Five sampled views of a bedside lamp supplied to the VLM.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Human-Scene Graph · Qualcomm XR Labs &amp; <a href="https://vrg.fel.cvut.cz/">VRG, CTU in Prague</a></span>
+    <nav aria-label="Footer"><a href="../">Overview</a><a href="../method/">Method</a><a href="../results/">Results</a><a href="../#cite">Cite</a></nav>
+  </div>
+</footer>
+<script src="../assets/vendor/d3.min.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/figs.js"></script>
+<script src="../assets/js/site.js"></script>
+<script>
+(async function () {
+  const { C, fmt, row } = HSGC;
+  const $ = (id) => document.getElementById(id);
+  const [R, Q] = await Promise.all([HSGF.getJSON('../assets/data/results.json'), HSGF.getJSON('../assets/data/questions.json')]);
+  const seqs = Q.sequences, cats = seqs.map(s => s.n);
+  const title = (c, i) => `#${seqs[i].n} ${seqs[i].name} · ${seqs[i].scenario}`;
+  const D = R.object_detection;
+  HSGC.vbars($('recall'), { cats, groups: [{ key: 'r', name: 'Recall', color: C.mag, values: D.recall }], max: 100, headroom: 1, height: 250, yLabel: 'Recall (%)', xLabel: 'Sequence (Table S1)', valueFormat: v => fmt(v) + '%', tipTitle: title,
+    tipExtra: (c, i) => row('Eligible objects', seqs[i].eligible) + row('Median RMS', fmt(D.median_rms[i] * 100, 1) + '%'), refLine: { v: 53.8, label: 'overall 53.8%' } });
+  HSGC.vbars($('rms'), { cats, groups: [{ key: 'e', name: 'Median RMS / diagonal', color: C.magMid, values: D.median_rms.map(v => +(100 * v).toFixed(2)) }], height: 250, yLabel: 'Corner RMS (% of diagonal)', xLabel: 'Sequence (Table S1)', valueFormat: v => fmt(v, 1) + '%', tipTitle: title });
+  HSGC.table($('recall-table'), ['#', 'Participant', 'Recall (%)', 'Median RMS (% diag.)'], seqs.map((s, i) => [s.n, s.name, fmt(D.recall[i]), fmt(100 * D.median_rms[i], 2)]));
+
+  const H = R.human_pose;
+  const pose = [
+    { key: 'd', name: 'MPJPE, depth-aligned', color: C.gray, values: H.mpjpe_depth },
+    { key: 'c', name: 'MPJPE, camera-aligned (HSG)', color: C.mag, values: H.mpjpe_camera },
+    { key: 'p', name: 'PA-MPJPE', color: C.magDark, values: H.pa_mpjpe },
+  ];
+  const drawPose = () => HSGC.vbars($('pose'), { cats, groups: pose, height: 290, yLabel: 'Error (mm)', xLabel: 'Sequence (Table S1)', valueFormat: v => fmt(v) + ' mm', tipTitle: title, tipExtra: (c, i) => row('Coverage', fmt(H.coverage[i]) + '%') });
+  HSGC.toggles($('pose-tog'), pose.map(p => Object.assign(p, { style: 'box' })), drawPose);
+  drawPose();
+  HSGC.table($('pose-table'), ['#', 'Participant', 'MPJPE depth', 'MPJPE camera', 'PA-MPJPE', 'Coverage (%)'], seqs.map((s, i) => [s.n, s.name, fmt(H.mpjpe_depth[i]), fmt(H.mpjpe_camera[i]), fmt(H.pa_mpjpe[i]), fmt(H.coverage[i])]));
+  HSGC.vbars($('cov'), { cats, groups: [{ key: 'v', name: 'Coverage', color: C.magMid, values: H.coverage }], max: 100, headroom: 1, height: 200, yLabel: 'Coverage (%)', xLabel: 'Sequence (Table S1)', valueFormat: v => fmt(v) + '%', tipTitle: title });
+
+  const cams = R.cameras;
+  let key = 'acc';
+  const color = r => /retrieval/.test(r.name) ? C.blue : /both/.test(r.name) ? C.mag : C.magLight;
+  const drawCam = () => HSGC.hbars($('cam'), { rows: cams.map(r => ({ label: r.name, v: r[key], sub: `ego ${r.ego ? '✓' : '✗'} · exo ${r.exo ? '✓' : '✗'}` })), groups: [{ key: 'v', name: { acc: 'Overall', human: 'Human-only questions', obj: 'Object-only questions' }[key], color: r => color(cams.find(c => c.name === r.label)) }], max: 40, labelWidth: 150, barH: 20, unit: '%', xLabel: 'Accuracy (%)' });
+  HSGC.seg($('cam-ctl'), [['acc', 'Overall'], ['human', 'Human-only'], ['obj', 'Object-only']], key, k => { key = k; drawCam(); });
+  drawCam();
+  HSGC.table($('cam-table'), ['Representation', 'Ego', 'Exo', 'Overall', 'Human-only', 'Object-only'], cams.map(r => [r.name, r.ego ? '✓' : '✗', r.exo ? '✓' : '✗', fmt(r.acc), fmt(r.human), fmt(r.obj)]));
+})();
+</script>
+</body>
+</html>

@@ -331,3 +331,5 @@ td .best { font-weight: 760; }
 .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .seg button { white-space: nowrap; }
 @media (max-width: 680px) { .embed iframe { height: 72vh; } .stat { padding: 14px; } .stat .lbl { font-size: .84rem; } }
+.two-col > *, .grid-2 > *, .grid-3 > *, .grid-4 > *, .hero > * { min-width: 0; }
+.kv dd { min-width: 0; overflow-wrap: anywhere; }
