@@ -1,21 +1,277 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Human-Scene Graph · Mira Purkrabek</title>
-  <meta name="description" content="Human-Scene Graph is a Qualcomm internship project by Mira Purkrabek. Project details will follow.">
-  <link rel="canonical" href="https://mirapurkrabek.github.io/human-scene-graph/">
-  <style>
-    body { margin: 0; background: #f7f8fa; color: #182738; font: 1.125rem/1.6 system-ui, sans-serif; }
-    main { max-width: 44rem; margin: clamp(5rem, 22vh, 14rem) auto 0; padding: 0 1.5rem; }
-    h1 { font-size: clamp(2.25rem, 7vw, 4rem); line-height: 1.1; letter-spacing: -.045em; margin: 0 0 1.25rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human-Scene Graph: Agentic Body-Aware Spatial Reasoning</title>
+<meta name="description" content="Human-Scene QA 5K, a benchmark for body-aware metric spatial reasoning from real long videos, and Human-Scene Graph (HSG), a persistent metric memory of objects and articulated bodies that frozen VLMs query through geometric tools.">
+<meta property="og:title" content="Human-Scene Graph: Agentic Body-Aware Spatial Reasoning">
+<meta property="og:description" content="5,000 metric questions about people and 3D scenes over time, and a persistent human-scene memory that lifts frozen VLMs from 20.2% to 30.0%.">
+<meta property="og:image" content="https://mirapurkrabek.github.io/human-scene-graph/assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#132A3A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-  <main>
-    <h1>Human-Scene Graph</h1>
-    <p>This page will share details about my internship project at Qualcomm.</p>
-  </main>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/mark.svg" alt=""><span><b>Human</b>-<i>Scene</i> Graph</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="./">Overview</a>
+      <a href="dataset/">Dataset</a>
+      <a href="explorer/">Explorer</a>
+      <a href="viewer/">3D viewer</a>
+      <a href="method/">Method</a>
+      <a href="results/">Results</a>
+      <a href="perception/">Perception</a>
+      <a href="#cite">Cite</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============================================================ hero -->
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="badges"><span class="badge review">In review</span><span class="badge mag">Human-Scene QA 5K benchmark</span></div>
+      <h1 class="mt-1"><span class="h">Human</span>-<span class="s">Scene</span> Graph</h1>
+      <p class="subtitle">Agentic body-aware spatial reasoning</p>
+      <div class="authors">
+        <a href="https://mirapurkrabek.github.io/">Miroslav Purkrabek<sup>1,2</sup></a>
+        <span>Shihao Wu<sup>1</sup></span>
+        <a href="https://scholar.google.com/scholar?q=%22Xuepeng+Shi%22">Xuepeng Shi<sup>1</sup></a>
+        <a href="https://scholar.google.com/citations?user=I8yGMAEAAAAJ">Marco Manfredi<sup>1</sup></a>
+      </div>
+      <div class="affs">
+        <span><sup>1</sup>Qualcomm XR Labs</span>
+        <span><sup>2</sup><a href="https://vrg.fel.cvut.cz/">Visual Recognition Group, Czech Technical University in Prague</a></span>
+      </div>
+      <div class="actions">
+        <a class="btn" aria-disabled="true" title="The arXiv version is coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Paper · arXiv soon</a>
+        <a class="btn primary" href="dataset/#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download dataset</a>
+        <a class="btn" href="explorer/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Browse questions</a>
+        <a class="btn" href="viewer/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>3D viewer</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="assets/img/teaser.webp" width="1100" height="1181" alt="A 16-minute video is turned into a Human-Scene Graph. Asked when a woman was closest to a ceiling light, the video agent picks the interval start (56.57 s); the HSG agent measures the minimum at 103.67 s.">
+      <figcaption>A frozen VLM queries HSG <em>without images</em> and finds when she was closest to the light (103.67 s); the video agent wrongly picks the start of the interval.</figcaption>
+    </figure>
+  </section>
+
+  <div class="stats" aria-label="Key numbers">
+    <div class="stat"><span class="num">5,000</span><span class="lbl">metric questions, answers computed from ground-truth geometry</span></div>
+    <div class="stat obj"><span class="num">30<small> videos</small></span><span class="lbl">real NymeriaPlus recordings, 9 h 27 min, up to 22 min each</span></div>
+    <div class="stat hum"><span class="num">20.2<small>→</small>30.0<small>%</small></span><span class="lbl">accuracy of the same frozen VLM, frame retrieval → HSG</span></div>
+    <div class="stat"><span class="num">5.9<small>×</small></span><span class="lbl">smaller HSG after compression, for a 1.3 pp accuracy cost</span></div>
+  </div>
+</div>
+
+<!-- ============================================================ summary -->
+<section class="section mt-3" id="summary">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">In one minute</span>
+        <h2>Bodies are part of the scene's geometry</h2>
+        <p class="lead">AI-glasses assistants and robots must know how far a person reached, how much room they left passing an object, or how a different posture would change the available space. Existing benchmarks test scene geometry and human motion largely in isolation. We test them together, and give frozen VLMs a memory that makes the geometry explicit.</p>
+      </div>
+    </div>
+    <div class="grid-3">
+      <a class="card obj" href="dataset/">
+        <span class="num-tag">Benchmark</span>
+        <h3>Human-Scene QA 5K</h3>
+        <p class="muted">The first benchmark for body-aware metric spatial reasoning from real long videos. 24 human-designed schemas cover static geometry, dynamic body–scene relations and <span class="c-vir">virtual edits</span> of people. No LLM writes questions or judges answers.</p>
+        <span class="more">Dataset &amp; download</span>
+      </a>
+      <a class="card hum" href="method/">
+        <span class="num-tag">Method</span>
+        <h3>Human-Scene Graph</h3>
+        <p class="muted">A persistent metric memory of <span class="c-obj">objects</span> and <span class="c-hum">articulated bodies</span>, built by off-the-shelf perception. A frozen VLM decides what matters; 25 geometric tools do the measuring, including on virtual humans.</p>
+        <span class="more">How HSG works</span>
+      </a>
+      <a class="card" href="results/">
+        <span class="num-tag">Findings</span>
+        <h3>Every VLM improves</h3>
+        <p class="muted">HSG raises accuracy for every paired VLM without fine-tuning, most on dynamic questions (25.4 → 41.2%). Ground-truth ablations point to 3D perception and object grounding as the main bottlenecks.</p>
+        <span class="more">All results</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 3D viewer teaser -->
+<section class="section alt" id="viewer">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Interactive · 3D</span>
+        <h2>See how a question is built</h2>
+        <p class="lead">Each question is instantiated from ground-truth geometry. Pick an example to see the <span class="c-obj">objects</span>, the <span class="c-hum">person</span> and any <span class="c-vir">virtual edit</span> it refers to, and the measurement behind the reference answer. Drag to orbit, pinch or scroll to zoom.</p>
+      </div>
+      <a class="more" href="viewer/">Open full screen</a>
+    </div>
+    <div class="embed">
+      <iframe data-src="viewer/?embed=1" title="Interactive 3D viewer of benchmark questions" loading="lazy" allow="fullscreen"></iframe>
+      <div class="embed-cap"><span>7 example questions from 7 sequences, with their ground-truth scenes.</span><a class="full" href="viewer/">Full-screen viewer →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ benchmark -->
+<section class="section" id="benchmark">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Benchmark</span>
+        <h2>What Human-Scene QA 5K asks</h2>
+        <p>Three question types, eight families, 24 schemas. Hover or tap a segment for details; click a schema to browse its questions.</p>
+      </div>
+      <a class="more" href="dataset/#statistics">All statistics</a>
+    </div>
+    <div class="two-col">
+      <figure class="chart-card">
+        <header><h3>Question composition</h3><p>Inner ring: type · middle: family · outer: schema</p></header>
+        <div class="chart-body" id="sunburst" style="min-height:300px"></div>
+        <div class="legend" style="padding-bottom:14px">
+          <span><i class="sw" style="background:#90BAD5"></i>Static</span>
+          <span><i class="sw" style="background:#25648D"></i>Dynamic</span>
+          <span><i class="sw" style="background:#469ED7"></i>Virtual</span>
+        </div>
+      </figure>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap">
+          <h3 class="mb-0">A random question</h3>
+          <button type="button" class="chip" id="another">↻ Another one</button>
+        </div>
+        <div id="example" aria-live="polite"><div class="qcard muted">Loading a question…</div></div>
+        <div class="mt-1" id="legend-slot"></div>
+        <div class="callout mt-2">
+          <p><strong>Deterministic scoring.</strong> Free-form answers are correct within a tolerance (5% or an absolute floor, e.g. ± 5 cm; ± 0.5 s for times; the exact hour for clock directions). Option questions need the exact option, set or order. Abstaining counts as wrong.</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="explorer/">Explore all 5,000 questions</a>
+          <a class="btn" href="dataset/#download">Download JSONL</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ method -->
+<section class="section alt" id="method">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Method</span>
+        <h2>A memory the VLM can measure in</h2>
+        <p class="lead">HSG keeps objects' geometry and semantics even when they are out of view, and keeps the full 3D pose history of every person. The VLM never sees an image; it calls tools.</p>
+      </div>
+      <a class="more" href="method/">Method details</a>
+    </div>
+    <figure class="figure">
+      <img src="assets/img/hsg-representation.webp" width="1800" height="454" loading="lazy" alt="HSG representation: (a) a naive graph with dense human-object links, (b) a sparse graph with clustered dynamic links, (c) a link value over time compressed with a scene-aware threshold.">
+      <figcaption><span class="c-obj">Object nodes</span> and <span class="c-hum">human nodes</span> connected by time-varying links: (a) naive dense links, (b) sparse links clustered over time, (c) compressed link time series with a scene-aware threshold.</figcaption>
+    </figure>
+    <ol class="steps mt-2">
+      <li><h4>Perceive</h4><p>Off-the-shelf 3D object detection and human pose estimation run on ego and exo cameras with SLAM poses.</p></li>
+      <li><h4>Build</h4><p>Detections are fused into persistent object nodes and per-person 3D pose tracks in one metric world frame.</p></li>
+      <li><h4>Query</h4><p>A frozen VLM reads the question, grounds people, objects and times, and calls geometric tools.</p></li>
+      <li><h4>Edit &amp; measure</h4><p>For what-if questions, tools create virtual body shapes, poses, locations or orientations, then measure.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ results -->
+<section class="section" id="results">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Results</span>
+        <h2>Same VLM, better memory</h2>
+        <p>Accuracy (%) on Human-Scene QA 5K with GPT-5.6 Luna, and across VLMs on the 1K subset. HSG is shown in <span class="c-hum">magenta (circles)</span>, frame retrieval in <span class="c-obj">blue (squares)</span>.</p>
+      </div>
+      <a class="more" href="results/">All results &amp; ablations</a>
+    </div>
+    <div class="grid-2">
+      <figure class="chart-card">
+        <header><h3>Human-Scene QA 5K</h3><p>GPT-5.6 Luna · choose a question type</p></header>
+        <div class="chart-controls" id="main-ctl"></div>
+        <div class="chart-body" id="main-chart"></div>
+        <div id="main-table"></div>
+      </figure>
+      <figure class="chart-card">
+        <header><h3>Across VLMs</h3><p>Human-Scene QA 1K · frame retrieval → HSG</p></header>
+        <div class="legend">
+          <span><i class="sw" style="background:#469ED7;border-radius:2px"></i>Frame retrieval</span>
+          <span><i class="sw" style="background:#C746D7;border-radius:50%"></i>HSG</span>
+        </div>
+        <div class="chart-body" id="models-chart"></div>
+        <div id="models-table"></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ takeaways -->
+<section class="section alt" id="takeaways">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Takeaways</span>
+        <h2>What we learned</h2>
+      </div>
+    </div>
+    <ol class="takeaways">
+      <li><h3>Explicit geometry helps every VLM</h3><p>HSG improves overall and answered-question accuracy for every paired VLM, and narrows the spread between models, even though perception remains a major bottleneck.</p></li>
+      <li><h3>Perception is the bottleneck</h3><p>Ground-truth ablations lift accuracy from 28.2% to 72.9%, and to 92.6% with direct object IDs. 3D object boxes, human poses and grounding matter most.</p></li>
+      <li><h3>Sequence diversity matters</h3><p>Resampling shows method rankings can reverse on individual recordings. Smaller evaluation subsets should keep broad sequence coverage.</p></li>
+      <li><h3>Rankings depend on tool use</h3><p>Gemini 3.8 Flash leads with HSG but trails GPT-5.6 Luna with frame retrieval. The best model depends on how well it uses tools.</p></li>
+      <li><h3>Report abstention</h3><p>Abstaining always counts as an error, so guessing can raise accuracy. Report abstention and answered-question accuracy alongside overall accuracy.</p></li>
+      <li><h3>Tools beat scale on cost</h3><p>Smaller models with HSG can outperform larger frame-retrieval agents at lower answering cost. Report even approximate USD costs.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ cite -->
+<section class="section" id="cite">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Citation</span>
+        <h2>Cite this work</h2>
+        <p>The paper is in review; the arXiv link will be added here.</p>
+      </div>
+    </div>
+    <div class="code">
+      <div class="code-head"><span>BibTeX</span><button class="copy" type="button" data-target="bibtex">Copy</button></div>
+<pre id="bibtex">@article{purkrabek2026hsg,
+  title   = {Human-Scene Graph: Agentic Body-Aware Spatial Reasoning},
+  author  = {Purkrabek, Miroslav and Wu, Shihao and Shi, Xuepeng and Manfredi, Marco},
+  journal = {In review},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Human-Scene Graph · Qualcomm XR Labs &amp; <a href="https://vrg.fel.cvut.cz/">VRG, CTU in Prague</a></span>
+    <nav aria-label="Footer"><a href="dataset/">Dataset</a><a href="explorer/">Explorer</a><a href="viewer/">3D viewer</a><a href="perception/">Perception</a><a href="https://github.com/MiraPurkrabek/human-scene-graph">GitHub</a></nav>
+  </div>
+</footer>
+
+<script src="assets/vendor/d3.min.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/qa.js"></script>
+<script src="assets/js/figs.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/home.js"></script>
 </body>
 </html>

@@ -1,0 +1,1489 @@
+{
+ "total": 5000,
+ "schemas": [
+  {
+   "id": "object.dimension_value",
+   "name": "Object dimensions",
+   "family": "Object properties",
+   "type": "static",
+   "perception": "object",
+   "n": 250
+  },
+  {
+   "id": "object_pair.distance",
+   "name": "Object-pair distance",
+   "family": "Object layout",
+   "type": "static",
+   "perception": "object",
+   "n": 250
+  },
+  {
+   "id": "object_pair.distance_difference",
+   "name": "Pair-distance difference",
+   "family": "Object layout",
+   "type": "static",
+   "perception": "object",
+   "n": 250
+  },
+  {
+   "id": "object.within_threshold",
+   "name": "Object threshold",
+   "family": "Object layout",
+   "type": "static",
+   "perception": "object",
+   "n": 250
+  },
+  {
+   "id": "body.measurement_at_time",
+   "name": "Body measurement",
+   "family": "Human kinematics",
+   "type": "dynamic",
+   "perception": "human",
+   "n": 225
+  },
+  {
+   "id": "joint_pair.distance",
+   "name": "Joint-pair distance",
+   "family": "Human kinematics",
+   "type": "dynamic",
+   "perception": "human",
+   "n": 225
+  },
+  {
+   "id": "joint.position_or_height_at_time",
+   "name": "Joint position or height",
+   "family": "Human–object",
+   "type": "dynamic",
+   "perception": "both",
+   "n": 225
+  },
+  {
+   "id": "joint_object.distance_at_time",
+   "name": "Joint-object distance",
+   "family": "Human–object",
+   "type": "dynamic",
+   "perception": "both",
+   "n": 225
+  },
+  {
+   "id": "person_object.closest_time",
+   "name": "Closest time to object",
+   "family": "Human–object",
+   "type": "dynamic",
+   "perception": "both",
+   "n": 225
+  },
+  {
+   "id": "person_object.within_threshold_at_time",
+   "name": "Person-object threshold",
+   "family": "Human–object",
+   "type": "dynamic",
+   "perception": "both",
+   "n": 225
+  },
+  {
+   "id": "person_object.closest_joint_at_time",
+   "name": "Closest joint to object",
+   "family": "Human–object",
+   "type": "dynamic",
+   "perception": "both",
+   "n": 225
+  },
+  {
+   "id": "person_object.closest_object_at_time",
+   "name": "Closest object to person",
+   "family": "Human–object",
+   "type": "dynamic",
+   "perception": "both",
+   "n": 225
+  },
+  {
+   "id": "person_object.direction_at_time",
+   "name": "Head-relative direction",
+   "family": "Human–object",
+   "type": "dynamic",
+   "perception": "both",
+   "n": 450
+  },
+  {
+   "id": "virtual_body_shape.joint_object.minimum_distance_in_window",
+   "name": "Virtual body-shape minimum distance",
+   "family": "Virtual body shape",
+   "type": "virtual",
+   "perception": "both",
+   "n": 160
+  },
+  {
+   "id": "virtual_body_shape.joint_object.distance_at_time",
+   "name": "Virtual body-shape distance",
+   "family": "Virtual body shape",
+   "type": "virtual",
+   "perception": "both",
+   "n": 159
+  },
+  {
+   "id": "virtual_location.person_object.closest_object_at_time",
+   "name": "Virtual-location closest object",
+   "family": "Virtual location",
+   "type": "virtual",
+   "perception": "both",
+   "n": 159
+  },
+  {
+   "id": "virtual_location.person_object.distance_at_time",
+   "name": "Virtual-location distance",
+   "family": "Virtual location",
+   "type": "virtual",
+   "perception": "both",
+   "n": 159
+  },
+  {
+   "id": "virtual_location.person_object.within_threshold_at_time",
+   "name": "Virtual-location threshold",
+   "family": "Virtual location",
+   "type": "virtual",
+   "perception": "both",
+   "n": 159
+  },
+  {
+   "id": "virtual_orientation.person_object.closest_joint_at_time",
+   "name": "Virtual-orientation closest joint",
+   "family": "Virtual orientation",
+   "type": "virtual",
+   "perception": "both",
+   "n": 159
+  },
+  {
+   "id": "virtual_orientation.person_object.direction_at_time",
+   "name": "Virtual-orientation direction",
+   "family": "Virtual orientation",
+   "type": "virtual",
+   "perception": "both",
+   "n": 159
+  },
+  {
+   "id": "virtual_pose.person_object.closest_joint_at_time",
+   "name": "Virtual-pose closest joint",
+   "family": "Virtual pose",
+   "type": "virtual",
+   "perception": "both",
+   "n": 159
+  },
+  {
+   "id": "virtual_pose.person_object.closest_object_at_time",
+   "name": "Virtual-pose closest object",
+   "family": "Virtual pose",
+   "type": "virtual",
+   "perception": "both",
+   "n": 159
+  },
+  {
+   "id": "virtual_pose.person_object.direction_at_time",
+   "name": "Virtual-pose direction",
+   "family": "Virtual pose",
+   "type": "virtual",
+   "perception": "both",
+   "n": 159
+  },
+  {
+   "id": "virtual_pose.person_object.rank_by_distance_at_time",
+   "name": "Virtual-pose distance rank",
+   "family": "Virtual pose",
+   "type": "virtual",
+   "perception": "both",
+   "n": 159
+  }
+ ],
+ "answer_kinds": [
+  {
+   "kind": "Distance",
+   "n": 1903
+  },
+  {
+   "kind": "Time",
+   "n": 225
+  },
+  {
+   "kind": "Orientation",
+   "n": 768
+  },
+  {
+   "kind": "Body measurement",
+   "n": 225
+  },
+  {
+   "kind": "Single choice",
+   "n": 1086
+  },
+  {
+   "kind": "Select all",
+   "n": 634
+  },
+  {
+   "kind": "Ranking",
+   "n": 159
+  }
+ ],
+ "response_modes": {
+  "free_response": 3121,
+  "option_set": 1879
+ },
+ "options_5k": {
+  "4": 970,
+  "5": 485,
+  "6": 242,
+  "7": 121,
+  "8": 61
+ },
+ "options_1k_pct": {
+  "4": 19.5,
+  "5": 9.7,
+  "6": 4.8,
+  "7": 2.4,
+  "8": 1.2
+ },
+ "per_sequence": [
+  167,
+  167,
+  166,
+  167,
+  167,
+  167,
+  166,
+  167,
+  166,
+  166,
+  167,
+  167,
+  167,
+  167,
+  166,
+  167,
+  166,
+  167,
+  166,
+  167,
+  167,
+  166,
+  167,
+  166,
+  167,
+  167,
+  167,
+  167,
+  166,
+  167
+ ],
+ "roles": {
+  "plain": 21794,
+  "timestamp": 3615,
+  "body_landmark": 1219,
+  "person": 4000,
+  "object": 4716,
+  "time_window": 385,
+  "quantity": 1270,
+  "threshold": 634,
+  "named_virtual_pose": 317,
+  "virtual_shape": 319,
+  "reference_virtual_pose": 319
+ },
+ "question_words": {
+  "mean": 37.5,
+  "min": 10,
+  "max": 78
+ },
+ "object_classes": [
+  [
+   "floor lamp",
+   194
+  ],
+  [
+   "hinged interior door",
+   166
+  ],
+  [
+   "Flat-panel television",
+   153
+  ],
+  [
+   "dining chair",
+   149
+  ],
+  [
+   "coffee table",
+   148
+  ],
+  [
+   "upholstered armchair",
+   137
+  ],
+  [
+   "table lamp",
+   136
+  ],
+  [
+   "padded living-room armchair",
+   132
+  ],
+  [
+   "recessed ceiling downlight",
+   131
+  ],
+  [
+   "recessed downlight",
+   129
+  ],
+  [
+   "padded lounge armchair",
+   124
+  ],
+  [
+   "bed",
+   110
+  ],
+  [
+   "window with Venetian blinds",
+   109
+  ],
+  [
+   "flat-panel TV",
+   109
+  ],
+  [
+   "wall-mounted flat-screen TV",
+   106
+  ],
+  [
+   "sofa",
+   105
+  ],
+  [
+   "Indoor potted plant",
+   103
+  ],
+  [
+   "round coffee table",
+   102
+  ],
+  [
+   "flat-screen television",
+   100
+  ],
+  [
+   "rectangular coffee table",
+   97
+  ],
+  [
+   "circular sunburst-style wall decoration",
+   94
+  ],
+  [
+   "mixed dried or artificial flower arrangement",
+   92
+  ],
+  [
+   "folding chair",
+   88
+  ],
+  [
+   "ornate wooden end table",
+   88
+  ],
+  [
+   "painted paneled interior door",
+   88
+  ],
+  [
+   "modular cubby storage cabinet",
+   85
+  ],
+  [
+   "small black metal-and-glass side table",
+   85
+  ],
+  [
+   "decorative table lamp",
+   84
+  ],
+  [
+   "refrigerator or freezer",
+   83
+  ],
+  [
+   "Sliding glass patio door",
+   83
+  ],
+  [
+   "seated person",
+   83
+  ],
+  [
+   "round dome ceiling light",
+   83
+  ],
+  [
+   "oval framed wall mirror",
+   82
+  ],
+  [
+   "Upholstered sofa with broad arms and loose cushions",
+   82
+  ],
+  [
+   "textual wall plaque",
+   82
+  ],
+  [
+   "floor lamp with drum shade",
+   81
+  ],
+  [
+   "framed artwork or photograph",
+   81
+  ],
+  [
+   "Geometric rectangular-cage pendant chandelier",
+   79
+  ],
+  [
+   "woven rattan pendant lamp",
+   79
+  ],
+  [
+   "rectangular plastic basin or tub",
+   78
+  ],
+  [
+   "Metal botanical wall art",
+   78
+  ],
+  [
+   "small indoor leafy plant in a planter",
+   78
+  ],
+  [
+   "single-basin kitchen sink",
+   78
+  ],
+  [
+   "French-style glass patio door",
+   78
+  ],
+  [
+   "overhead shelf or shallow cabinet panel",
+   77
+  ],
+  [
+   "Built-in wall shelving",
+   77
+  ],
+  [
+   "wooden kitchen island/table",
+   77
+  ],
+  [
+   "stainless-steel double-basin sink",
+   77
+  ],
+  [
+   "quilted bedspread or duvet",
+   75
+  ],
+  [
+   "upholstered dining or side chair",
+   75
+  ],
+  [
+   "single-cone pendant lamp",
+   73
+  ],
+  [
+   "Artificial yellow flower arrangement",
+   72
+  ],
+  [
+   "multi-pendant rattan ceiling light",
+   72
+  ],
+  [
+   "fabric sofa or couch",
+   71
+  ],
+  [
+   "multi-arm wall sconce",
+   71
+  ],
+  [
+   "raised-panel interior door",
+   70
+  ],
+  [
+   "broad-leafed indoor plant",
+   70
+  ],
+  [
+   "Six-panel hinged interior door",
+   69
+  ],
+  [
+   "flat-screen TV",
+   68
+  ],
+  [
+   "Framed botanical art print",
+   67
+  ],
+  [
+   "Wooden bookcase",
+   67
+  ],
+  [
+   "floating wall shelf",
+   67
+  ],
+  [
+   "multi-arm crystal chandelier",
+   67
+  ],
+  [
+   "circular wall clock",
+   65
+  ],
+  [
+   "framed wall artwork",
+   65
+  ],
+  [
+   "L-shaped sectional couch",
+   64
+  ],
+  [
+   "interior doorway",
+   63
+  ],
+  [
+   "padded dining chair",
+   63
+  ],
+  [
+   "mixed artificial flower and foliage arrangement",
+   63
+  ],
+  [
+   "paneled interior door",
+   62
+  ],
+  [
+   "abstract floral painting or print",
+   62
+  ],
+  [
+   "wooden rocking chair",
+   61
+  ],
+  [
+   "flower vase with bouquet",
+   60
+  ],
+  [
+   "three-seat couch",
+   59
+  ],
+  [
+   "residential window with venetian-style blinds",
+   59
+  ],
+  [
+   "rectangular display-like panel",
+   58
+  ],
+  [
+   "Small framed abstract artwork or print",
+   58
+  ],
+  [
+   "sideboard console cabinet",
+   58
+  ],
+  [
+   "living-room coffee table",
+   58
+  ],
+  [
+   "small potted plant",
+   57
+  ],
+  [
+   "wall sconce",
+   56
+  ],
+  [
+   "glass-panel door",
+   55
+  ],
+  [
+   "sectional sofa",
+   55
+  ],
+  [
+   "wall calendar",
+   55
+  ],
+  [
+   "Overhead kitchen storage cabinet",
+   54
+  ],
+  [
+   "six-panel interior door",
+   54
+  ],
+  [
+   "dome-shade floor lamp",
+   54
+  ],
+  [
+   "refrigerator",
+   53
+  ],
+  [
+   "office chair",
+   53
+  ],
+  [
+   "chandelier-style ceiling light",
+   52
+  ],
+  [
+   "Hinged interior room door",
+   52
+  ],
+  [
+   "snake plant",
+   52
+  ],
+  [
+   "painted raised-panel interior door",
+   52
+  ],
+  [
+   "flat-panel television",
+   52
+  ],
+  [
+   "Multi-pane bay window",
+   52
+  ],
+  [
+   "Framed figurative painting or print",
+   51
+  ],
+  [
+   "Pendant ceiling lamp",
+   51
+  ],
+  [
+   "upholstered lounge armchair",
+   51
+  ],
+  [
+   "open bookcase or display shelving unit",
+   50
+  ],
+  [
+   "small indoor plant in a decorative planter",
+   50
+  ],
+  [
+   "Sectional couch",
+   50
+  ],
+  [
+   "Abstract painting or print in a rectangular frame",
+   50
+  ],
+  [
+   "side-by-side refrigerator with an external water dispenser",
+   50
+  ],
+  [
+   "upholstered dining chair",
+   49
+  ],
+  [
+   "small leafy houseplant in a rectangular planter",
+   48
+  ],
+  [
+   "framed wall sign or artwork",
+   47
+  ],
+  [
+   "framed wall art",
+   46
+  ],
+  [
+   "hinged six-panel interior door",
+   46
+  ],
+  [
+   "paneled entry door",
+   46
+  ],
+  [
+   "padded recliner armchair",
+   46
+  ],
+  [
+   "sliding glass patio door",
+   46
+  ],
+  [
+   "kitchen island or countertop table",
+   45
+  ],
+  [
+   "patterned textile wall art or tapestry",
+   45
+  ],
+  [
+   "decorative potted houseplant",
+   44
+  ],
+  [
+   "rectangular wooden coffee table",
+   44
+  ],
+  [
+   "interior/exterior doorway door",
+   43
+  ],
+  [
+   "Dracaena-like indoor plant",
+   43
+  ],
+  [
+   "woven pendant ceiling lamp",
+   43
+  ],
+  [
+   "shoe rack",
+   43
+  ],
+  [
+   "small wall-mounted device or fixture",
+   42
+  ],
+  [
+   "rectangular wooden dining table",
+   42
+  ],
+  [
+   "framed abstract landscape print",
+   42
+  ],
+  [
+   "Paneled interior door",
+   41
+  ],
+  [
+   "abstract painting",
+   41
+  ],
+  [
+   "wooden folding dining chair",
+   41
+  ],
+  [
+   "framed wall mirror",
+   40
+  ],
+  [
+   "Abstract wall painting",
+   40
+  ],
+  [
+   "Artificial palm-like houseplant",
+   40
+  ],
+  [
+   "recessed ceiling light",
+   39
+  ],
+  [
+   "wall-mounted rack",
+   39
+  ],
+  [
+   "upholstered computer or desk chair",
+   39
+  ],
+  [
+   "cloth-covered folding or utility table",
+   39
+  ],
+  [
+   "wooden Venetian blind",
+   38
+  ],
+  [
+   "bedside table lamp",
+   38
+  ],
+  [
+   "open paneled interior door",
+   38
+  ],
+  [
+   "paneled interior closet door",
+   38
+  ],
+  [
+   "framed picture or abstract art print",
+   38
+  ],
+  [
+   "residential kitchen window",
+   38
+  ],
+  [
+   "sofa/couch",
+   37
+  ],
+  [
+   "marble-top side table",
+   37
+  ],
+  [
+   "framed landscape photograph or print",
+   37
+  ],
+  [
+   "decorative wall plaque",
+   37
+  ],
+  [
+   "floor-mounted two-piece toilet",
+   37
+  ],
+  [
+   "sliding glass door",
+   36
+  ],
+  [
+   "slender framed decorative print",
+   36
+  ],
+  [
+   "table soccer game table",
+   36
+  ],
+  [
+   "slatted-back dining chair",
+   36
+  ],
+  [
+   "white orchid-like floral arrangement",
+   35
+  ],
+  [
+   "ornate rectangular picture frame",
+   35
+  ],
+  [
+   "tufted barrel chair",
+   35
+  ],
+  [
+   "rectangular dining table",
+   35
+  ],
+  [
+   "kitchen island cabinet",
+   35
+  ],
+  [
+   "shallow round planter or bowl",
+   35
+  ],
+  [
+   "folding utility table",
+   34
+  ],
+  [
+   "framed children's drawing",
+   34
+  ],
+  [
+   "circular framed wall mirror",
+   34
+  ],
+  [
+   "console table",
+   33
+  ],
+  [
+   "Drum pendant light",
+   33
+  ],
+  [
+   "Rectangular pendant lantern light",
+   33
+  ],
+  [
+   "oval dining table",
+   33
+  ],
+  [
+   "framed abstract painting or print",
+   32
+  ],
+  [
+   "Circular ceiling light",
+   32
+  ],
+  [
+   "rectangular glass coffee table",
+   32
+  ],
+  [
+   "wooden coffee table",
+   32
+  ],
+  [
+   "Multi-light dining room chandelier",
+   30
+  ],
+  [
+   "bar stool or tall dining chair",
+   29
+  ],
+  [
+   "bed with mattress, pillows, and headboard",
+   29
+  ],
+  [
+   "glass patio door",
+   29
+  ],
+  [
+   "rectangular wall mirror",
+   29
+  ],
+  [
+   "multi-arm chandelier",
+   29
+  ],
+  [
+   "open interior door",
+   29
+  ],
+  [
+   "multi-light rectangular chandelier",
+   29
+  ],
+  [
+   "Abstract framed picture or painting",
+   29
+  ],
+  [
+   "portrait-oriented framed picture or painting",
+   28
+  ],
+  [
+   "abstract painting or print",
+   28
+  ],
+  [
+   "small framed wall artwork",
+   28
+  ],
+  [
+   "decorative wall hanging",
+   28
+  ],
+  [
+   "toilet",
+   28
+  ],
+  [
+   "zebra roller window shade",
+   27
+  ],
+  [
+   "small potted indoor plant",
+   27
+  ],
+  [
+   "desert landscape painting or print",
+   27
+  ],
+  [
+   "roller window shade",
+   27
+  ],
+  [
+   "Upper kitchen cabinet door",
+   27
+  ],
+  [
+   "Framed botanical print or artwork",
+   27
+  ],
+  [
+   "ornamental bathroom ceiling light fixture",
+   27
+  ],
+  [
+   "radial abstract wall art",
+   27
+  ],
+  [
+   "sheer window curtain",
+   27
+  ],
+  [
+   "recessed ceiling spotlight",
+   26
+  ],
+  [
+   "oval glass coffee table",
+   26
+  ],
+  [
+   "dining table",
+   26
+  ],
+  [
+   "CRT television",
+   26
+  ],
+  [
+   "framed picture or photograph",
+   25
+  ],
+  [
+   "framed glass window",
+   25
+  ],
+  [
+   "two-piece flush toilet",
+   25
+  ],
+  [
+   "floral still-life painting or print",
+   24
+  ],
+  [
+   "Sectional sofa",
+   24
+  ],
+  [
+   "ornate circular framed wall mirror",
+   24
+  ],
+  [
+   "pendant light fixture",
+   24
+  ],
+  [
+   "Wall-mounted rectangular panel",
+   24
+  ],
+  [
+   "Multi-panel sliding glass door",
+   23
+  ],
+  [
+   "Arched floor lamp",
+   23
+  ],
+  [
+   "framed abstract wall art",
+   23
+  ],
+  [
+   "Framed botanical floral print",
+   23
+  ],
+  [
+   "Tall white-framed window with horizontal blinds",
+   23
+  ],
+  [
+   "horizontal wall mirror",
+   22
+  ],
+  [
+   "hanging wicker or rattan patio chair",
+   22
+  ],
+  [
+   "Handwritten wall sign in a picture frame",
+   22
+  ],
+  [
+   "orchid in a flowerpot",
+   22
+  ],
+  [
+   "Framed abstract picture or wall art",
+   22
+  ],
+  [
+   "White-framed bedroom window",
+   21
+  ],
+  [
+   "botanical painting or print",
+   21
+  ],
+  [
+   "framed floral painting or print",
+   21
+  ],
+  [
+   "Abstract framed artwork",
+   21
+  ],
+  [
+   "Pendant light with a clear glass shade",
+   21
+  ],
+  [
+   "outdoor mesh patio chair",
+   21
+  ],
+  [
+   "high-back office chair",
+   21
+  ],
+  [
+   "Trailing houseplant",
+   21
+  ],
+  [
+   "text-covered wall sign",
+   21
+  ],
+  [
+   "full-length wall mirror",
+   21
+  ],
+  [
+   "framed abstract painting",
+   20
+  ],
+  [
+   "Upholstered armchair",
+   20
+  ],
+  [
+   "double-door upper kitchen cabinet",
+   20
+  ],
+  [
+   "Rectangular patio table with an inset lidded panel",
+   20
+  ],
+  [
+   "lettered wall plaque",
+   20
+  ],
+  [
+   "top-loading washing machine",
+   20
+  ],
+  [
+   "Pleated cellular window shade",
+   20
+  ],
+  [
+   "infant crib",
+   20
+  ],
+  [
+   "Center panel of a three-panel forest landscape artwork",
+   20
+  ],
+  [
+   "stair tread",
+   20
+  ],
+  [
+   "cardboard moving box",
+   20
+  ],
+  [
+   "wooden door or cabinet panel",
+   19
+  ],
+  [
+   "Abstract geometric framed wall art",
+   19
+  ],
+  [
+   "Recessed downlight",
+   19
+  ],
+  [
+   "Louver-front sideboard cabinet",
+   19
+  ],
+  [
+   "Decorative floral painting or print in a wooden frame",
+   19
+  ],
+  [
+   "framed photograph or artwork",
+   19
+  ],
+  [
+   "Decorative analog wall clock",
+   19
+  ],
+  [
+   "framed typographic wall art",
+   18
+  ],
+  [
+   "ceiling light fixture",
+   18
+  ],
+  [
+   "framed wall sign",
+   18
+  ],
+  [
+   "accent chair",
+   18
+  ],
+  [
+   "vertical bedroom window",
+   18
+  ],
+  [
+   "window with a closed roller shade",
+   17
+  ],
+  [
+   "abstract painting or wall hanging",
+   17
+  ],
+  [
+   "multi-pane casement window",
+   17
+  ],
+  [
+   "Framed abstract print",
+   17
+  ],
+  [
+   "geometric wall art or decorative panel",
+   17
+  ],
+  [
+   "Sectional-style living-room sofa",
+   16
+  ],
+  [
+   "Flowering plant arrangement",
+   16
+  ],
+  [
+   "abstract wall painting or textile artwork",
+   16
+  ],
+  [
+   "small ornamental houseplant in a pot",
+   15
+  ],
+  [
+   "six-panel double closet door",
+   15
+  ],
+  [
+   "Padded lounge armchair",
+   15
+  ],
+  [
+   "Framed canvas-style cityscape artwork",
+   15
+  ],
+  [
+   "full-length window curtains",
+   14
+  ],
+  [
+   "Framed decorative wall print",
+   14
+  ],
+  [
+   "Wall-mounted decorative sculpture or artwork",
+   14
+  ],
+  [
+   "L-shaped sectional sofa",
+   14
+  ],
+  [
+   "portable high chair",
+   14
+  ],
+  [
+   "Recessed ceiling spotlight",
+   14
+  ],
+  [
+   "Glass-fronted framed artwork or photograph",
+   14
+  ],
+  [
+   "Typographic canvas wall art",
+   14
+  ],
+  [
+   "light-colored sectional sofa",
+   14
+  ],
+  [
+   "Bedroom bed",
+   13
+  ],
+  [
+   "Potted succulent",
+   13
+  ],
+  [
+   "upper kitchen cabinet door",
+   13
+  ],
+  [
+   "metal bunk bed",
+   12
+  ],
+  [
+   "Upper kitchen cupboard",
+   12
+  ],
+  [
+   "artificial succulent-style floral arrangement",
+   12
+  ],
+  [
+   "framed canvas wall art",
+   12
+  ],
+  [
+   "glass-top dining table",
+   11
+  ],
+  [
+   "ladder-back dining chair",
+   11
+  ],
+  [
+   "potted succulent-like plant",
+   10
+  ],
+  [
+   "floral painting or print",
+   10
+  ],
+  [
+   "Landscape painting or print",
+   10
+  ],
+  [
+   "Abstract framed wall art",
+   9
+  ],
+  [
+   "Decorative rectangular mirror with a carved frame",
+   9
+  ],
+  [
+   "potted ornamental flowering plant",
+   9
+  ],
+  [
+   "Potted white orchid",
+   9
+  ],
+  [
+   "Dried floral arrangement with a small vase",
+   9
+  ],
+  [
+   "freestanding clothes or storage shelving",
+   9
+  ],
+  [
+   "slat-back dining chair",
+   8
+  ],
+  [
+   "double-basin kitchen sink",
+   8
+  ],
+  [
+   "multi-shade floor lamp",
+   8
+  ],
+  [
+   "potted fern plant",
+   8
+  ],
+  [
+   "doorway casing or doorjamb",
+   8
+  ],
+  [
+   "multi-bulb rectangular pendant chandelier",
+   8
+  ],
+  [
+   "decorative leafy plant",
+   8
+  ],
+  [
+   "residential exterior window",
+   7
+  ],
+  [
+   "sculptural spiral pendant chandelier",
+   7
+  ],
+  [
+   "potted plant",
+   7
+  ],
+  [
+   "stainless-steel kitchen sink basin",
+   6
+  ],
+  [
+   "Monstera houseplant",
+   6
+  ],
+  [
+   "small ornamental houseplant",
+   6
+  ],
+  [
+   "framed cityscape picture or painting",
+   6
+  ],
+  [
+   "carpeted staircase step",
+   4
+  ],
+  [
+   "Decorative framed picture or print",
+   4
+  ],
+  [
+   "Framed landscape picture or canvas panel",
+   4
+  ]
+ ]
+}

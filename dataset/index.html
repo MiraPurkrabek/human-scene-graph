@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human-Scene QA 5K dataset · Human-Scene Graph</title>
+<meta name="description" content="Download Human-Scene QA 5K: 5,000 body-aware metric spatial reasoning questions from 30 real NymeriaPlus videos, with geometry-derived answers and deterministic scoring.">
+<meta property="og:title" content="Human-Scene QA 5K dataset">
+<meta property="og:image" content="https://mirapurkrabek.github.io/human-scene-graph/assets/img/og.jpg">
+<meta name="theme-color" content="#132A3A">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/img/mark.svg" alt=""><span><b>Human</b>-<i>Scene</i> Graph</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../">Overview</a>
+      <a href="./">Dataset</a>
+      <a href="../explorer/">Explorer</a>
+      <a href="../viewer/">3D viewer</a>
+      <a href="../method/">Method</a>
+      <a href="../results/">Results</a>
+      <a href="../perception/">Perception</a>
+      <a href="../#cite">Cite</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap page-hero">
+  <div class="crumbs"><a href="../">Human-Scene Graph</a> / Dataset</div>
+  <h1>Human-Scene QA 5K</h1>
+  <p class="lead">5,000 questions about people and 3D scenes over time, from 30 real NymeriaPlus recordings with synchronized egocentric videos. Questions are instantiated from 24 human-designed schemas, reference answers are computed from ground-truth geometry, and scoring is deterministic: no LLM writes the questions or judges the answers.</p>
+  <div class="stats mt-2">
+    <div class="stat"><span class="num">5,000</span><span class="lbl">questions · fixed 1K subset for costly models</span></div>
+    <div class="stat obj"><span class="num">344</span><span class="lbl">eligible objects, each mentioned at least once</span></div>
+    <div class="stat hum"><span class="num">30</span><span class="lbl">sequences, 166–167 questions each</span></div>
+    <div class="stat"><span class="num">37.5</span><span class="lbl">words per question on average (10–78)</span></div>
+  </div>
+  <nav class="toc" aria-label="On this page">
+    <a href="#download">Download</a><a href="#format">File format</a><a href="#scoring">Scoring</a><a href="#statistics">Statistics</a><a href="#sequences">Sequences</a><a href="#construction">Construction</a><a href="#quality">Quality review</a>
+  </nav>
+</div>
+
+<!-- ============================================================ download -->
+<section class="section" id="download">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Download</span>
+        <h2>Get the questions</h2>
+        <p>One JSON object per line, UTF-8. The file holds questions, rendering segments, reference answers, tolerances and options. Videos and ground-truth annotations come from <a href="https://arxiv.org/abs/2603.18496">NymeriaPlus</a>; sequence IDs match its recordings.</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="actions mt-0">
+          <a class="btn primary" id="dl-jsonl" href="https://github.com/MiraPurkrabek/human-scene-graph/releases/download/dataset-v1.0/human-scene-qa-5k.jsonl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>human-scene-qa-5k.jsonl <span class="muted" style="color:#B9CBD8;font-weight:500">12.7 MB</span></a>
+          <a class="btn" href="https://github.com/MiraPurkrabek/human-scene-graph/releases/download/dataset-v1.0/human-scene-qa-5k.jsonl.gz">.jsonl.gz <span class="muted" style="font-weight:500">1.4 MB</span></a>
+          <a class="btn" href="https://github.com/MiraPurkrabek/human-scene-graph/releases/tag/dataset-v1.0">Release page</a>
+        </div>
+        <dl class="kv mt-2">
+          <dt>Version</dt><dd>v1.0 (generator v5.3.1)</dd>
+          <dt>Rows</dt><dd>5,000 · 3,121 free-response, 1,879 option-set</dd>
+          <dt>SHA-256</dt><dd><code style="word-break:break-all">49b291db6584e3b7552a3defc051437ac79b6a27cdaf399da83b66eaf287df07</code></dd>
+          <dt>License</dt><dd>To be announced with the arXiv release. The questions are derived from NymeriaPlus annotations, whose terms also apply.</dd>
+        </dl>
+        <p id="dl-count" class="small muted mt-1" hidden></p>
+        <div class="callout mt-2">
+          <p><strong>Human-Scene QA 1K.</strong> The paper's cross-model experiments use a fixed 1,000-question subset (33–34 per sequence, same family proportions). Its question IDs will be added to the release.</p>
+        </div>
+      </div>
+      <div>
+        <div class="code">
+          <div class="code-head"><span>Shell</span><button class="copy" type="button" data-target="snip-sh">Copy</button></div>
+<pre id="snip-sh">curl -LO https://github.com/MiraPurkrabek/human-scene-graph/releases/download/dataset-v1.0/human-scene-qa-5k.jsonl
+sha256sum human-scene-qa-5k.jsonl</pre>
+        </div>
+        <div class="code mt-1">
+          <div class="code-head"><span>Python</span><button class="copy" type="button" data-target="snip-py">Copy</button></div>
+<pre id="snip-py"><span class="tok-k">import</span> json
+
+<span class="tok-k">with</span> open(<span class="tok-s">"human-scene-qa-5k.jsonl"</span>) <span class="tok-k">as</span> f:
+    questions = [json.loads(line) <span class="tok-k">for</span> line <span class="tok-k">in</span> f]
+
+q = questions[0]
+print(q[<span class="tok-s">"question_text"</span>])
+<span class="tok-c"># options are shown in presentation_index order</span>
+<span class="tok-k">for</span> o <span class="tok-k">in</span> sorted(q[<span class="tok-s">"options"</span>], key=<span class="tok-k">lambda</span> o: o[<span class="tok-s">"presentation_index"</span>]):
+    print(<span class="tok-s">"-"</span>, o[<span class="tok-s">"display_text"</span>])
+print(q[<span class="tok-s">"answer"</span>], q[<span class="tok-s">"tolerance"</span>])</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ format -->
+<section class="section alt" id="format">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">File format</span>
+        <h2>One question per line</h2>
+        <p>The rendering segments carry the colored placeholders used in the paper and on this site: <span class="c-obj">objects</span>, <span class="c-hum">people and body parts</span>, <span class="c-mid">times, quantities and thresholds</span>, and <span class="c-vir">virtual edits</span>.</p>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Field</th><th>Content</th></tr></thead>
+        <tbody>
+          <tr><td><code>instance_id</code></td><td>Unique question ID (used in the <a href="../explorer/">explorer</a> permalinks).</td></tr>
+          <tr><td><code>base_instance_id</code></td><td>ID of the underlying geometric instance before rendering.</td></tr>
+          <tr><td><code>sequence_id</code></td><td>NymeriaPlus recording, e.g. <code>20231103_s1_erica_sims_act2_53rawd</code>.</td></tr>
+          <tr><td><code>schema_id</code></td><td>One of the 24 <a href="#schemas">schemas</a>, e.g. <code>joint_object.distance_at_time</code>.</td></tr>
+          <tr><td><code>response_mode</code></td><td><code>free_response</code> or <code>option_set</code>.</td></tr>
+          <tr><td><code>question_text</code></td><td>The question as given to a model.</td></tr>
+          <tr><td><code>question_rendering</code></td><td><code>render_full</code> and <code>render_compact</code>: lists of <code>{role, text}</code> segments. Roles: <code>plain</code>, <code>object</code>, <code>person</code>, <code>body_landmark</code>, <code>timestamp</code>, <code>time_window</code>, <code>quantity</code>, <code>threshold</code>, <code>virtual_shape</code>, <code>named_virtual_pose</code>, <code>reference_virtual_pose</code>.</td></tr>
+          <tr><td><code>answer</code></td><td><code>answer_type</code>, <code>value</code> (unrounded), <code>public_value</code> (rounded), <code>units</code>; option answers list the correct <code>option_ids</code>.</td></tr>
+          <tr><td><code>tolerance</code></td><td>Acceptance bounds used for free-response scoring.</td></tr>
+          <tr><td><code>options</code></td><td>For option sets: <code>display_text</code>, <code>is_correct</code>, <code>presentation_index</code>, <code>option_id</code>.</td></tr>
+          <tr><td><code>answer_option_ids</code></td><td>Correct option IDs; ordered for ranking questions.</td></tr>
+          <tr><td><code>time_scope</code></td><td>An instant (<code>time_s</code>, <code>frame_id</code>) or a window (<code>start_time_s</code>, <code>end_time_s_exclusive</code>), 30 fps frames.</td></tr>
+          <tr><td><code>answer_intervals</code></td><td>For time answers: all tied extremum times that count as correct.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ scoring -->
+<section class="section" id="scoring">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Scoring</span>
+        <h2>Deterministic, with numerical tolerances</h2>
+        <p>Overall accuracy is correct / N; abstention is abstained / N; answered accuracy is correct / (N − abstained). Malformed responses, missing or extra options, wrong order and abstentions count as errors. Chance on 5K is 7.2%.</p>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Answer type</th><th>Tolerated error</th><th class="num">Analytical chance</th></tr></thead>
+        <tbody>
+          <tr><td>Metre scalar</td><td>max(0.05 m, 5% |y|)</td><td class="num">0</td></tr>
+          <tr><td>Absolute timestamp</td><td>0.5 s; all tied extremum times accepted</td><td class="num">0</td></tr>
+          <tr><td>Duration</td><td>max(0.5 s, 5% |y|)</td><td class="num">0</td></tr>
+          <tr><td>Interval</td><td>max(0.5 s, 5% Δt) per endpoint</td><td class="num">0</td></tr>
+          <tr><td>Angle</td><td>max(12°, 5% |y|), circular angles use wrapped error</td><td class="num">0 for free response</td></tr>
+          <tr><td>Clock hour</td><td>exact normalized 1–12 hour bin (30° each)</td><td class="num">1 / 12</td></tr>
+          <tr><td>Object option</td><td>exact option ID</td><td class="num">1 / n</td></tr>
+          <tr><td>Multiple options</td><td>exact set</td><td class="num">1 / C(n, k)</td></tr>
+          <tr><td>Ordered options</td><td>exact order</td><td class="num">1 / P(n, k)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted mt-1">Table S5 of the paper. y: reference; Δt: reference interval duration; n: options; k: correct cardinality, assumed known by the guessing model. Bounds are inclusive.</p>
+  </div>
+</section>
+
+<!-- ============================================================ statistics -->
+<section class="section alt" id="statistics">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Statistics</span>
+        <h2>What the benchmark covers</h2>
+        <p>Static, dynamic and virtual questions contribute 1,000, 2,250 and 1,750 rows. Hover or tap for details; click to open the matching questions in the explorer.</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <figure class="chart-card">
+        <header><h3>Composition by type, family and schema</h3><p>Fig. 3a</p></header>
+        <div class="chart-body" id="sunburst" style="min-height:300px"></div>
+        <div class="legend" style="padding-bottom:14px">
+          <span><i class="sw" style="background:#90BAD5"></i>Static</span>
+          <span><i class="sw" style="background:#25648D"></i>Dynamic</span>
+          <span><i class="sw" style="background:#469ED7"></i>Virtual</span>
+        </div>
+      </figure>
+      <figure class="chart-card">
+        <header><h3>Object classes</h3><p>Fig. 3b · fine classes of eligible objects, sized by question mentions. Hover for the weight.</p></header>
+        <div class="chart-body" id="cloud" style="display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;justify-content:center;padding:18px 18px 20px;line-height:1.15"></div>
+      </figure>
+    </div>
+    <div class="grid-2 mt-2">
+      <figure class="chart-card">
+        <header><h3>Answer types</h3><p>Fig. S5 · number of questions</p></header>
+        <div class="chart-body" id="kinds"></div>
+        <div id="kinds-table"></div>
+      </figure>
+      <figure class="chart-card">
+        <header><h3>Number of options</h3><p>Fig. S6 · share of all questions with n options, 5K and 1K</p></header>
+        <div class="legend"><span><i class="sw" style="background:#25648D"></i>Human-Scene QA 5K</span><span><i class="sw" style="background:#90BAD5"></i>Human-Scene QA 1K</span></div>
+        <div class="chart-body" id="nopts"></div>
+        <div id="nopts-table"></div>
+      </figure>
+    </div>
+    <figure class="chart-card mt-2">
+      <header><h3>Object mentions</h3><p>Fig. S4 · how many questions or options mention each of the 344 eligible objects. Every object is mentioned at least once.</p></header>
+      <div class="chart-body" id="mentions"></div>
+      <div id="mentions-table"></div>
+    </figure>
+
+    <h3 class="mt-3" id="schemas">The 24 schemas</h3>
+    <p class="muted">Tables S3, S4 and S6. Placeholders are colored by role. The perception column says which part of a perception pipeline a question depends on.</p>
+    <div class="tbl-wrap" id="schema-table"></div>
+  </div>
+</section>
+
+<!-- ============================================================ sequences -->
+<section class="section" id="sequences">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Sequences</span>
+        <h2>30 real recordings</h2>
+        <p>Table S1. NymeriaPlus recordings with ego and exo Aria glasses, 9 h 27 min in total. Choose a measure; hover a bar for the full row.</p>
+      </div>
+    </div>
+    <figure class="chart-card">
+      <div class="chart-controls" id="seq-ctl"></div>
+      <div class="chart-body" id="seq-chart"></div>
+      <div id="seq-table"></div>
+    </figure>
+    <figure class="chart-card mt-2">
+      <header><h3>Reference-object selection</h3><p>Fig. S1 · each bar sums to the raw object count of a sequence: 4,047 raw → 1,772 after F1 → 1,683 after F2 → 344 eligible.</p></header>
+      <div class="chart-controls" id="sel-ctl"></div>
+      <div class="chart-body" id="sel-chart"></div>
+      <div id="sel-table"></div>
+      <p class="small muted" style="padding:0 18px 14px;margin:0"><b>F1</b> removes floors, walls and pillars, and objects seen for fewer than 300 timestamps within 3 m of one camera. <b>F2</b> removes objects without a specific class or a unique identifying description. <b>Eligibility</b> requires comparative descriptions to be distinct (cosine similarity ≤ 0.85) and consistent with the source class (≥ 0.50).</p>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ construction -->
+<section class="section alt" id="construction">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Construction</span>
+        <h2>From geometry to questions</h2>
+        <p>Schemas are combined with eligible objects, valid time proposals and legal thresholds. Unsupported, trivial or ambiguous candidates are rejected; question NMS removes near-duplicates; the final selection balances schemas, sequences and option counts.</p>
+      </div>
+      <a class="more" href="../viewer/">See questions in 3D</a>
+    </div>
+    <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat"><span class="num">504,850</span><span class="lbl">valid candidates from schemas × entities × times</span></div>
+      <div class="stat"><span class="num">307,197</span><span class="lbl">after question NMS (−39.2%)</span></div>
+      <div class="stat obj"><span class="num">5,000</span><span class="lbl">released, balanced for diversity</span></div>
+      <div class="stat hum"><span class="num">1,000</span><span class="lbl">fixed subset for costly models</span></div>
+    </div>
+    <figure class="chart-card mt-2">
+      <header><h3>Sampling a threshold</h3><p>Fig. S3 · “Which of these objects are within 1.3 m of the dark-framed children's drawing?” Candidates sorted by distance to the anchor; the threshold must keep a safe tolerance margin from every candidate.</p></header>
+      <div class="chart-body" id="thr"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ quality -->
+<section class="section" id="quality">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Quality</span>
+        <h2>Human review</h2>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <p>Two independent reviewers assessed <strong>151 questions</strong> (29 static, 66 dynamic, 56 virtual), spanning all 24 schemas and 30 sequences. They saw the full question and options with synchronized ego and exo frames, could step through the scene frame by frame, and checked wording clarity, unique identification of referenced entities, evidence sufficiency, and specification of virtual edits.</p>
+        <p>They agreed that <strong>seven questions (4.6%)</strong> had ambiguous or insufficiently identifying object descriptions, for example similar paintings, recessed ceiling lights and glass doors.</p>
+      </div>
+      <div class="callout warn mt-0">
+        <p><strong>Known limitation.</strong> A VLM-written description can fit the intended object and also another visible object, even after filtering similar descriptions. Ambiguous descriptions affect both HSG performance and question generation, so precise grounding matters for the representation and the benchmark alike. Objects are boxes, not meshes, so distances are measured to box surfaces.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Human-Scene Graph · Qualcomm XR Labs &amp; <a href="https://vrg.fel.cvut.cz/">VRG, CTU in Prague</a></span>
+    <nav aria-label="Footer"><a href="../">Overview</a><a href="../explorer/">Explorer</a><a href="../viewer/">3D viewer</a><a href="../#cite">Cite</a><a href="https://github.com/MiraPurkrabek/human-scene-graph">GitHub</a></nav>
+  </div>
+</footer>
+<script src="../assets/vendor/d3.min.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/qa.js"></script>
+<script src="../assets/js/figs.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="dataset.js"></script>
+</body>
+</html>

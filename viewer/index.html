@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D question viewer · Human-Scene Graph</title>
+<meta name="description" content="Interactive 3D viewer: how Human-Scene QA 5K questions are built from ground-truth objects, articulated people and virtual edits.">
+<meta name="theme-color" content="#132A3A">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="viewer.css">
+<script type="importmap">{ "imports": { "three": "../assets/vendor/three.module.min.js" } }</script>
+</head>
+<body class="viewer">
+<div id="app">
+  <div id="stage" aria-label="3D scene. Drag to orbit, pinch or scroll to zoom, two fingers or right-drag to pan.">
+    <canvas id="c"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div class="topbar">
+      <a class="brand vbrand" href="../" target="_top"><img src="../assets/img/mark.svg" alt=""><span><b>Human</b>-<i>Scene</i> Graph</span></a>
+      <div class="tools" role="toolbar" aria-label="View">
+        <button type="button" data-view="fit" title="Fit the whole scene">Scene</button>
+        <button type="button" data-view="person" title="Zoom to the person">Person</button>
+        <button type="button" data-view="top" title="Top view">Top</button>
+        <button type="button" id="t-labels" aria-pressed="true" title="Show labels">Labels</button>
+        <button type="button" id="t-all" aria-pressed="true" title="Show all objects in the scene, not only the referenced ones">All objects</button>
+        <a class="full" id="fullscreen" href="./" target="_blank" title="Open the full-screen viewer">⤢ Full screen</a>
+      </div>
+    </div>
+    <div class="vlegend">
+      <span><i style="background:#469ED7"></i>Referenced object</span>
+      <span><i style="background:#CCDBE5;border:1px solid #90BAD5"></i>Other objects</span>
+      <span><i style="background:#C746D7"></i>Person</span>
+      <span><i style="background:#D77F46"></i>Virtual edit</span>
+      <span><i style="background:#132A3A"></i>Measurement</span>
+    </div>
+    <div class="timebar" id="timebar" hidden>
+      <button type="button" id="play" aria-label="Play">▶</button>
+      <input type="range" id="slider" min="0" max="0" value="0" aria-label="Frame in the time window">
+      <span id="tlabel" class="mono"></span>
+    </div>
+    <div id="objinfo" class="objinfo" hidden></div>
+    <p class="hint">Drag to orbit · pinch or scroll to zoom · right-drag or two fingers to pan · tap a box for its description</p>
+  </div>
+
+  <aside id="panel" aria-label="Question">
+    <button type="button" class="handle" id="handle" aria-expanded="true" aria-controls="panel-body"><span></span>Question</button>
+    <div class="ex-nav">
+      <button type="button" id="prev" aria-label="Previous example">←</button>
+      <div class="ex-chips" id="chips" role="tablist" aria-label="Examples"></div>
+      <button type="button" id="next" aria-label="Next example">→</button>
+    </div>
+    <div id="panel-body"></div>
+  </aside>
+</div>
+<noscript><p style="padding:20px">The 3D viewer needs JavaScript and WebGL.</p></noscript>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>
