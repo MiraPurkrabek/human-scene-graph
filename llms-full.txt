@@ -1,0 +1,115 @@
+# Human-Scene Graph: Agentic Body-Aware Spatial Reasoning
+
+> Human-Scene QA 5K is a benchmark of 5,000 metric questions about people and 3D scenes over time, from 30 real NymeriaPlus recordings. Human-Scene Graph (HSG) is a persistent metric memory of objects and articulated bodies that a frozen vision-language model queries through 25 geometric tools. HSG raises GPT-5.6 Luna from 20.2% (frame retrieval) to 30.0% on the benchmark and improves every evaluated VLM without fine-tuning.
+
+Authors: Miroslav Purkrabek (Qualcomm XR Labs; Visual Recognition Group, Czech Technical University in Prague), Shihao Wu, Xuepeng Shi, Marco Manfredi (Qualcomm XR Labs). Status: in review, 2026.
+
+## Paper
+- [Paper with supplementary material (PDF)](https://mirapurkrabek.github.io/human-scene-graph/human-scene-graph.pdf)
+- [Full plain-text summary with tables](https://mirapurkrabek.github.io/human-scene-graph/llms-full.txt)
+
+## Dataset
+- [Dataset page](https://mirapurkrabek.github.io/human-scene-graph/dataset/): Download Human-Scene QA 5K: 5,000 body-aware metric spatial reasoning questions from 30 real NymeriaPlus recordings, with statistics and schemas.
+- [human-scene-qa-5k.jsonl](https://mirapurkrabek.github.io/human-scene-graph/data/human-scene-qa-5k.jsonl): one JSON object per line, 12.7 MB
+- [human-scene-qa-5k.jsonl.gz](https://mirapurkrabek.github.io/human-scene-graph/data/human-scene-qa-5k.jsonl.gz): gzip, 1.4 MB
+
+## Pages
+- [Overview](https://mirapurkrabek.github.io/human-scene-graph/): Human-Scene QA 5K: 5,000 metric questions about people and 3D scenes over time, and Human-Scene Graph, a 3D memory that frozen VLMs query with geometric tools.
+- [Question explorer](https://mirapurkrabek.github.io/human-scene-graph/explorer/): Browse and filter all 5,000 Human-Scene QA 5K questions by sequence, question type, schema and answer type, with reference answers.
+- [3D viewer](https://mirapurkrabek.github.io/human-scene-graph/viewer/): Interactive 3D viewer of Human-Scene QA 5K questions: ground-truth objects, people, virtual edits, measurements and the agent's tool calls.
+- [Results](https://mirapurkrabek.github.io/human-scene-graph/results/): Human-Scene Graph versus frame retrieval on Human-Scene QA 5K: baselines, six VLMs, ground-truth ablations and per-family accuracy.
+- [Perception](https://mirapurkrabek.github.io/human-scene-graph/perception/): The off-the-shelf perception pipeline behind Human-Scene Graph: 3D object detection and 3D human pose from two moving Aria glasses.
+
+## Abstract
+AI-glasses assistants and robots must understand how articulated bodies relate to their surroundings over time. Existing work studies scene geometry and human motion largely in isolation. Their joint metric relationships over time remain insufficiently evaluated. We introduce Human-Scene QA 5K, the first benchmark for body-aware metric spatial reasoning from real long-term videos. It covers static geometry, dynamic body–scene relations, and specified geometric edits of people and objects. Reference answers come from ground-truth annotations, and predictions are scored deterministically with numerical tolerances rather than by an LLM judge. We propose Human-Scene Graph (HSG), a persistent metric memory of objects and articulated bodies that a frozen vision-language model (VLM) queries through geometric tools. HSG substantially improves every evaluated VLM without fine-tuning or adaptation, raising accuracy for GPT-5.6 Luna from 20.2% with frame retrieval to 30.0%. Compression keeps HSG compact as recording duration grows, while preserving most of its reasoning accuracy. Ground-truth ablations identify perception and object grounding as major performance bottlenecks. The benchmark establishes a testbed for metric human–scene reasoning, and HSG strengthens frozen VLMs' performance on it.
+
+## Benchmark
+- 5,000 questions (3,121 free-response, 1,879 option-set) over 30 recordings (9 h 27 min, up to 22 min each); a fixed 1,000-question subset (Human-Scene QA 1K) is used for costly models.
+- Three question types: static (1,000), dynamic (2,250) and virtual (1,750); eight families; 24 schemas.
+- Reference answers come from ground-truth 3D annotations. Scoring is deterministic: numerical answers are correct within a tolerance, option questions need the exact option, set or order, and abstentions count as errors.
+- File format: one JSON object per line with instance_id, sequence_id, schema_id, response_mode, question_text, question_rendering, answer (answer_type, value, public_value, units), tolerance, options, answer_option_ids, time_scope and answer_intervals.
+
+### Schemas
+| Schema | Family | Type | Template | Perception | Questions |
+|---|---|---|---|---|---|
+| Object dimensions | Object properties | static | What is the <quantity> of <object>? | object | 250 |
+| Object-pair distance | Object layout | static | How far apart are <object 1> and <object 2>? | object | 250 |
+| Pair-distance difference | Object layout | static | How much further apart are <object 1> and <object 2> than <object 2> and <object 3>? | object | 250 |
+| Object threshold | Object layout | static | Which of these objects are within <threshold> of <object>? | object | 250 |
+| Body measurement | Human kinematics | dynamic | At <timestamp>, what was the <quantity> of <person>? | human | 225 |
+| Joint-pair distance | Human kinematics | dynamic | At <timestamp>, what was the distance between the <body part 1> and the <body part 2> of <person>? | human | 225 |
+| Joint position or height | Human–object | dynamic | At <timestamp>, how high was the <body part> of <person>? | both | 225 |
+| Joint-object distance | Human–object | dynamic | At <timestamp>, how far was the <body part> of <person> from <object>? | both | 225 |
+| Closest time to object | Human–object | dynamic | When was <person> closest to <object> <time window>? | both | 225 |
+| Person-object threshold | Human–object | dynamic | At <timestamp>, which of these objects were within <threshold> of <person>? | both | 225 |
+| Closest joint to object | Human–object | dynamic | At <timestamp>, which body part of <person> was closest to <object>? | both | 225 |
+| Closest object to person | Human–object | dynamic | At <timestamp>, which of these objects was closest to <person>? | both | 225 |
+| Head-relative direction | Human–object | dynamic | At <timestamp>, where was <object> relative to the head direction of <person>? Answer using the clock method. | both | 450 |
+| Virtual body-shape minimum distance | Virtual body shape | virtual | What would be the minimum distance between the <body part> of <person> and <object> <time window> if they <virtual shape description> and performed the same motion? | both | 160 |
+| Virtual body-shape distance | Virtual body shape | virtual | At <timestamp>, what would be the distance between the <body part> of <person> and <object> if they <virtual shape description> while keeping the same pose? | both | 159 |
+| Virtual-location closest object | Virtual location | virtual | At <timestamp>, which of these objects would be closest to <person> if they moved <quantity> away from <object> without changing pose or facing direction? | both | 159 |
+| Virtual-location distance | Virtual location | virtual | At <timestamp>, what would be the distance between <person> and <object 1> if they moved <quantity> away from <object 2> without changing pose or facing direction? | both | 159 |
+| Virtual-location threshold | Virtual location | virtual | At <timestamp>, which of these objects would be within <threshold> of <person> if they moved <quantity> towards <object> without changing pose or facing direction? | both | 159 |
+| Virtual-orientation closest joint | Virtual orientation | virtual | At <timestamp>, which body part of <person> would be closest to <object> if they turned toward <quantity> while keeping the same pose? | both | 159 |
+| Virtual-orientation direction | Virtual orientation | virtual | At <timestamp>, where would <object> be relative to the head direction of <person> if they turned toward <quantity> while keeping the same pose? Answer using the clock method. | both | 159 |
+| Virtual-pose closest joint | Virtual pose | virtual | At <timestamp>, which body part of <person> would be closest to <object> if they adopted <named virtual pose>? | both | 159 |
+| Virtual-pose closest object | Virtual pose | virtual | At <timestamp>, which of these objects would be closest to <person> if they adopted <named virtual pose>? | both | 159 |
+| Virtual-pose direction | Virtual pose | virtual | At <timestamp>, where would <object> be relative to the head direction of <person> if they adopted <named virtual pose>? Answer using the clock method. | both | 159 |
+| Virtual-pose distance rank | Virtual pose | virtual | At <timestamp>, rank these objects from closest to farthest from <person> if they adopted <named virtual pose>. | both | 159 |
+
+## Method
+HSG stores static object nodes (oriented 3D boxes and visual descriptions) and human nodes (30 Hz 3D pose history, appearance, head direction), linked by time-varying human–object relations. It is built from two moving Aria glasses with off-the-shelf perception: OWLv2 2D detection, Boxer 3D lifting and DINO-assisted merging for objects; SAM 3.1 detection, SAM-3D-Body reconstruction and multi-view merging for people. A frozen VLM never sees images: it calls 25 read-only tools to list and describe objects and people, measure distances, directions and joint positions at an instant or over a window, find temporal extrema, and create virtual humans (changed location, orientation, body shape or pose) for "what if" questions. Sparse links and compression keep a 15-minute recording at about 10 MB (5.9x smaller) for a 1.3 percentage-point accuracy cost.
+
+## Results
+### Human-Scene QA 5K, GPT-5.6 Luna (accuracy %, abstentions count as errors)
+| Method | Accuracy | Abstained | Answered acc. | Cost (USD) | Static | Dynamic | Virtual |
+|---|---|---|---|---|---|---|---|
+| Chance | 7.2 | – | – | – | 4.1 | 6.7 | 9.6 |
+| Questions only | 0.7 | 98.4 | 41.3 | 0.9 | 1.6 | 0.4 | 0.5 |
+| Fixed frames | 16.0 | 36.2 | 25.0 | 53.0 | 13.6 | 19.0 | 13.5 |
+| Frame-retrieval agent | 20.2 | 25.1 | 26.9 | 37.2 | 14.0 | 25.4 | 17.0 |
+| HSG agent | 30.0 | 35.5 | 46.6 | 16.0 | 16.8 | 41.2 | 23.1 |
+
+### Across VLMs, Human-Scene QA 1K
+| Model | Representation | Accuracy | Static | Dynamic | Virtual |
+|---|---|---|---|---|---|
+| DeepSeek V4 Flash (text-only) | HSG | 20.4 | 9.5 | 32.0 | 11.7 |
+| Qwen3-235B-A22B (text-only) | HSG | 23.3 | 14.5 | 34.7 | 13.7 |
+| GPT-5.6 Luna | Frame retrieval | 20.3 | 12.0 | 26.0 | 17.7 |
+| GPT-5.6 Luna | HSG | 28.2 | 16.5 | 38.7 | 21.4 |
+| Gemma 4-31B-IT | Frame retrieval | 15.6 | 7.0 | 22.2 | 12.0 |
+| Gemma 4-31B-IT | HSG | 29.1 | 15.0 | 40.2 | 22.9 |
+| GLM 5.3 Flash | Frame retrieval | 22.1 | 16.5 | 31.1 | 13.7 |
+| GLM 5.3 Flash | HSG | 31.9 | 18.0 | 42.9 | 25.7 |
+| Gemini 3.8 Flash | Frame retrieval | 12.6 | 17.0 | 12.0 | 10.9 |
+| Gemini 3.8 Flash | HSG | 32.8 | 20.0 | 44.0 | 25.7 |
+
+### Ground-truth ablations, GPT-5.6 Luna, Human-Scene QA 1K
+| Run | Ground truth substituted | Accuracy |
+|---|---|---|
+| HSG | none | 28.2 |
+| A1 | GT human–scene alignment | 29.7 |
+| A2 | GT human–scene alignment, GT human poses | 36.3 |
+| A3 | GT human–scene alignment, GT human detections, GT human poses | 41.5 |
+| A4 | GT 2D object boxes | 35.1 |
+| A5 | GT 2D object boxes, GT 3D object boxes | 48.4 |
+| A6 | GT 2D object boxes, GT 3D object boxes, GT human–scene alignment, GT human detections, GT human poses | 72.9 |
+| A7 | GT 2D object boxes, GT 3D object boxes, GT human–scene alignment, GT human detections, GT human poses, Direct object IDs (no description grounding) | 92.6 |
+
+## Takeaways
+1. Explicit geometry helps every VLM: HSG improves overall and answered-question accuracy for every paired VLM and narrows the spread between models.
+2. Perception is the bottleneck: ground-truth ablations lift accuracy from 28.2% to 72.9%, and to 92.6% with direct object IDs.
+3. Sequence diversity matters: method rankings can reverse on individual recordings, so smaller evaluation subsets should keep broad sequence coverage.
+4. Rankings depend on tool use: Gemini 3.8 Flash leads with HSG but trails GPT-5.6 Luna with frame retrieval.
+5. Report abstention: abstaining counts as an error, so report abstention and answered-question accuracy alongside overall accuracy.
+6. Tools beat scale on cost: smaller models with HSG can outperform larger frame-retrieval agents at lower answering cost.
+
+## Citation
+```bibtex
+@article{purkrabek2026hsg,
+  title   = {Human-Scene Graph: Agentic Body-Aware Spatial Reasoning},
+  author  = {Purkrabek, Miroslav and Wu, Shihao and Shi, Xuepeng and Manfredi, Marco},
+  journal = {In review},
+  year    = {2026}
+}
+```

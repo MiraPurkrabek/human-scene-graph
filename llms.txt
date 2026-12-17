@@ -1,0 +1,21 @@
+# Human-Scene Graph: Agentic Body-Aware Spatial Reasoning
+
+> Human-Scene QA 5K is a benchmark of 5,000 metric questions about people and 3D scenes over time, from 30 real NymeriaPlus recordings. Human-Scene Graph (HSG) is a persistent metric memory of objects and articulated bodies that a frozen vision-language model queries through 25 geometric tools. HSG raises GPT-5.6 Luna from 20.2% (frame retrieval) to 30.0% on the benchmark and improves every evaluated VLM without fine-tuning.
+
+Authors: Miroslav Purkrabek (Qualcomm XR Labs; Visual Recognition Group, Czech Technical University in Prague), Shihao Wu, Xuepeng Shi, Marco Manfredi (Qualcomm XR Labs). Status: in review, 2026.
+
+## Paper
+- [Paper with supplementary material (PDF)](https://mirapurkrabek.github.io/human-scene-graph/human-scene-graph.pdf)
+- [Full plain-text summary with tables](https://mirapurkrabek.github.io/human-scene-graph/llms-full.txt)
+
+## Dataset
+- [Dataset page](https://mirapurkrabek.github.io/human-scene-graph/dataset/): Download Human-Scene QA 5K: 5,000 body-aware metric spatial reasoning questions from 30 real NymeriaPlus recordings, with statistics and schemas.
+- [human-scene-qa-5k.jsonl](https://mirapurkrabek.github.io/human-scene-graph/data/human-scene-qa-5k.jsonl): one JSON object per line, 12.7 MB
+- [human-scene-qa-5k.jsonl.gz](https://mirapurkrabek.github.io/human-scene-graph/data/human-scene-qa-5k.jsonl.gz): gzip, 1.4 MB
+
+## Pages
+- [Overview](https://mirapurkrabek.github.io/human-scene-graph/): Human-Scene QA 5K: 5,000 metric questions about people and 3D scenes over time, and Human-Scene Graph, a 3D memory that frozen VLMs query with geometric tools.
+- [Question explorer](https://mirapurkrabek.github.io/human-scene-graph/explorer/): Browse and filter all 5,000 Human-Scene QA 5K questions by sequence, question type, schema and answer type, with reference answers.
+- [3D viewer](https://mirapurkrabek.github.io/human-scene-graph/viewer/): Interactive 3D viewer of Human-Scene QA 5K questions: ground-truth objects, people, virtual edits, measurements and the agent's tool calls.
+- [Results](https://mirapurkrabek.github.io/human-scene-graph/results/): Human-Scene Graph versus frame retrieval on Human-Scene QA 5K: baselines, six VLMs, ground-truth ablations and per-family accuracy.
+- [Perception](https://mirapurkrabek.github.io/human-scene-graph/perception/): The off-the-shelf perception pipeline behind Human-Scene Graph: 3D object detection and 3D human pose from two moving Aria glasses.

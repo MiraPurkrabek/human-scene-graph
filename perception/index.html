@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Perception · Human-Scene Graph</title>
-<meta name="description" content="The off-the-shelf perception pipeline that builds Human-Scene Graph: 3D object detection, 3D human pose estimation, camera contributions and per-sequence performance.">
 <meta name="theme-color" content="#132A3A">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -17,6 +16,25 @@
   .views img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
   @media (max-width: 680px) { .det { grid-template-columns: 1fr; } .views { grid-template-columns: repeat(3, 1fr); } }
 </style>
+<!-- seo:head -->
+<meta name="description" content="The off-the-shelf perception pipeline behind Human-Scene Graph: 3D object detection and 3D human pose from two moving Aria glasses.">
+<link rel="canonical" href="https://mirapurkrabek.github.io/human-scene-graph/perception/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Human-Scene Graph">
+<meta property="og:title" content="Human-Scene Graph perception pipeline">
+<meta property="og:description" content="The off-the-shelf perception pipeline behind Human-Scene Graph: 3D object detection and 3D human pose from two moving Aria glasses.">
+<meta property="og:url" content="https://mirapurkrabek.github.io/human-scene-graph/perception/">
+<meta property="og:image" content="https://mirapurkrabek.github.io/human-scene-graph/assets/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A question about a person and a ceiling light, answered wrongly from video frames and correctly from the Human-Scene Graph.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Human-Scene Graph perception pipeline">
+<meta name="twitter:description" content="The off-the-shelf perception pipeline behind Human-Scene Graph: 3D object detection and 3D human pose from two moving Aria glasses.">
+<meta name="twitter:image" content="https://mirapurkrabek.github.io/human-scene-graph/assets/img/og.jpg">
+<meta name="author" content="Miroslav Purkrabek, Shihao Wu, Xuepeng Shi, Marco Manfredi">
+<link rel="alternate" type="text/plain" href="https://mirapurkrabek.github.io/human-scene-graph/llms.txt" title="Plain-text summary for LLMs">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Human-Scene Graph perception pipeline", "description": "The off-the-shelf perception pipeline behind Human-Scene Graph: 3D object detection and 3D human pose from two moving Aria glasses.", "url": "https://mirapurkrabek.github.io/human-scene-graph/perception/", "isPartOf": {"@id": "https://mirapurkrabek.github.io/human-scene-graph/#site"}, "about": {"@id": "https://mirapurkrabek.github.io/human-scene-graph/#paper"}}]}</script>
+<!-- /seo:head -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,6 +123,9 @@
   </div>
 </section>
 
+<!-- seo:static -->
+<noscript class="seo-static"><table><caption>Perception quality per sequence</caption><thead><tr><th>#</th><th>Participant</th><th>Eligible-object recall (%)</th><th>Pose MPJPE, camera-aligned (mm)</th><th>Pose coverage (%)</th></tr></thead><tbody><tr><td>1</td><td>Aimee Davis</td><td>100.0</td><td>124.6</td><td>98.0</td></tr><tr><td>2</td><td>Alan Burns</td><td>66.7</td><td>139.9</td><td>94.4</td></tr><tr><td>3</td><td>Alison Riddle</td><td>66.7</td><td>186.9</td><td>94.0</td></tr><tr><td>4</td><td>Anthony Perez</td><td>71.4</td><td>194.1</td><td>99.5</td></tr><tr><td>5</td><td>Breanna Reese</td><td>100.0</td><td>332.0</td><td>87.6</td></tr><tr><td>6</td><td>Christina Jones</td><td>57.1</td><td>127.6</td><td>88.8</td></tr><tr><td>7</td><td>Christy Ramirez</td><td>16.7</td><td>127.1</td><td>88.1</td></tr><tr><td>8</td><td>Danielle Ortiz</td><td>75.0</td><td>109.3</td><td>98.7</td></tr><tr><td>9</td><td>Danielle Pierce</td><td>33.3</td><td>94.2</td><td>94.5</td></tr><tr><td>10</td><td>Danielle Wu</td><td>63.2</td><td>127.0</td><td>87.9</td></tr><tr><td>11</td><td>David Hall</td><td>69.2</td><td>105.8</td><td>81.8</td></tr><tr><td>12</td><td>Dean Krause</td><td>40.5</td><td>112.8</td><td>100.0</td></tr><tr><td>13</td><td>Dominique Frye</td><td>50.0</td><td>161.4</td><td>100.0</td></tr><tr><td>14</td><td>Elizabeth Morgan</td><td>25.0</td><td>157.7</td><td>93.5</td></tr><tr><td>15</td><td>Eric Martin</td><td>33.3</td><td>163.2</td><td>53.2</td></tr><tr><td>16</td><td>Erica Sims</td><td>100.0</td><td>134.9</td><td>98.1</td></tr><tr><td>17</td><td>Frank Hayden</td><td>50.0</td><td>123.9</td><td>48.5</td></tr><tr><td>18</td><td>Frederick Young</td><td>20.0</td><td>88.5</td><td>98.6</td></tr><tr><td>19</td><td>Jerry Shaffer</td><td>88.9</td><td>183.6</td><td>79.3</td></tr><tr><td>20</td><td>Joanne White</td><td>81.8</td><td>132.6</td><td>91.4</td></tr><tr><td>21</td><td>Joshua Thompson</td><td>42.9</td><td>186.1</td><td>99.4</td></tr><tr><td>22</td><td>Julie Taylor</td><td>60.0</td><td>147.3</td><td>99.6</td></tr><tr><td>23</td><td>Justin Jackson</td><td>100.0</td><td>124.5</td><td>92.4</td></tr><tr><td>24</td><td>Kaylee Johnson</td><td>55.6</td><td>115.6</td><td>95.5</td></tr><tr><td>25</td><td>Kyle Parker</td><td>45.0</td><td>145.6</td><td>96.6</td></tr><tr><td>26</td><td>Laura Wilson</td><td>75.0</td><td>173.0</td><td>96.4</td></tr><tr><td>27</td><td>Michael Griffin</td><td>87.5</td><td>161.9</td><td>94.2</td></tr><tr><td>28</td><td>Mitchell Mcdonald</td><td>57.1</td><td>102.4</td><td>56.8</td></tr><tr><td>29</td><td>Rebecca Ward</td><td>38.9</td><td>125.7</td><td>94.5</td></tr><tr><td>30</td><td>Robert Howard</td><td>57.1</td><td>90.8</td><td>100.0</td></tr></tbody></table></noscript>
+<!-- /seo:static -->
 </main>
 <footer class="site-footer">
   <div class="wrap">

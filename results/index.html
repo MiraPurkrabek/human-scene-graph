@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Results · Human-Scene Graph</title>
-<meta name="description" content="Results of Human-Scene Graph on Human-Scene QA 5K: baselines, cross-model comparison, model scaling, ground-truth ablations, per-schema and per-sequence accuracy, evaluation stability and tolerance sensitivity.">
 <meta name="theme-color" content="#132A3A">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -16,6 +15,25 @@
   .abl .b span { display: block; height: 10px; border-radius: 5px; background: var(--blue); }
   .abl tr.base .b span { background: var(--mag); }
 </style>
+<!-- seo:head -->
+<meta name="description" content="Human-Scene Graph versus frame retrieval on Human-Scene QA 5K: baselines, six VLMs, ground-truth ablations and per-family accuracy.">
+<link rel="canonical" href="https://mirapurkrabek.github.io/human-scene-graph/results/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Human-Scene Graph">
+<meta property="og:title" content="Human-Scene Graph results">
+<meta property="og:description" content="Human-Scene Graph versus frame retrieval on Human-Scene QA 5K: baselines, six VLMs, ground-truth ablations and per-family accuracy.">
+<meta property="og:url" content="https://mirapurkrabek.github.io/human-scene-graph/results/">
+<meta property="og:image" content="https://mirapurkrabek.github.io/human-scene-graph/assets/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A question about a person and a ceiling light, answered wrongly from video frames and correctly from the Human-Scene Graph.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Human-Scene Graph results">
+<meta name="twitter:description" content="Human-Scene Graph versus frame retrieval on Human-Scene QA 5K: baselines, six VLMs, ground-truth ablations and per-family accuracy.">
+<meta name="twitter:image" content="https://mirapurkrabek.github.io/human-scene-graph/assets/img/og.jpg">
+<meta name="author" content="Miroslav Purkrabek, Shihao Wu, Xuepeng Shi, Marco Manfredi">
+<link rel="alternate" type="text/plain" href="https://mirapurkrabek.github.io/human-scene-graph/llms.txt" title="Plain-text summary for LLMs">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Human-Scene Graph results", "description": "Human-Scene Graph versus frame retrieval on Human-Scene QA 5K: baselines, six VLMs, ground-truth ablations and per-family accuracy.", "url": "https://mirapurkrabek.github.io/human-scene-graph/results/", "isPartOf": {"@id": "https://mirapurkrabek.github.io/human-scene-graph/#site"}, "about": {"@id": "https://mirapurkrabek.github.io/human-scene-graph/#paper"}}]}</script>
+<!-- /seo:head -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -103,6 +121,9 @@
   </div>
 </section>
 
+<!-- seo:static -->
+<noscript class="seo-static"><table><caption>Accuracy (%) on Human-Scene QA 5K with GPT-5.6 Luna</caption><thead><tr><th>Method</th><th>Accuracy</th><th>Abstained</th><th>Answered acc.</th><th>Cost (USD)</th><th>Static</th><th>Dynamic</th><th>Virtual</th></tr></thead><tbody><tr><td>Chance</td><td>7.2</td><td>–</td><td>–</td><td>–</td><td>4.1</td><td>6.7</td><td>9.6</td></tr><tr><td>Questions only</td><td>0.7</td><td>98.4</td><td>41.3</td><td>0.9</td><td>1.6</td><td>0.4</td><td>0.5</td></tr><tr><td>Fixed frames</td><td>16.0</td><td>36.2</td><td>25.0</td><td>53.0</td><td>13.6</td><td>19.0</td><td>13.5</td></tr><tr><td>Frame-retrieval agent</td><td>20.2</td><td>25.1</td><td>26.9</td><td>37.2</td><td>14.0</td><td>25.4</td><td>17.0</td></tr><tr><td>HSG agent</td><td>30.0</td><td>35.5</td><td>46.6</td><td>16.0</td><td>16.8</td><td>41.2</td><td>23.1</td></tr></tbody></table><table><caption>Accuracy (%) across VLMs on Human-Scene QA 1K</caption><thead><tr><th>Model</th><th>Representation</th><th>Accuracy</th><th>Abstained</th><th>Answered acc.</th><th>Static</th><th>Dynamic</th><th>Virtual</th></tr></thead><tbody><tr><td>DeepSeek V4 Flash (text-only)</td><td>HSG</td><td>20.4</td><td>50.6</td><td>41.3</td><td>9.5</td><td>32.0</td><td>11.7</td></tr><tr><td>Qwen3-235B-A22B (text-only)</td><td>HSG</td><td>23.3</td><td>38.5</td><td>37.9</td><td>14.5</td><td>34.7</td><td>13.7</td></tr><tr><td>GPT-5.6 Luna</td><td>Frame retrieval</td><td>20.3</td><td>24.4</td><td>26.9</td><td>12.0</td><td>26.0</td><td>17.7</td></tr><tr><td>GPT-5.6 Luna</td><td>HSG</td><td>28.2</td><td>34.9</td><td>43.3</td><td>16.5</td><td>38.7</td><td>21.4</td></tr><tr><td>Gemma 4-31B-IT</td><td>Frame retrieval</td><td>15.6</td><td>42.6</td><td>27.2</td><td>7.0</td><td>22.2</td><td>12.0</td></tr><tr><td>Gemma 4-31B-IT</td><td>HSG</td><td>29.1</td><td>28.8</td><td>40.9</td><td>15.0</td><td>40.2</td><td>22.9</td></tr><tr><td>GLM 5.3 Flash</td><td>Frame retrieval</td><td>22.1</td><td>5.1</td><td>23.3</td><td>16.5</td><td>31.1</td><td>13.7</td></tr><tr><td>GLM 5.3 Flash</td><td>HSG</td><td>31.9</td><td>13.6</td><td>36.9</td><td>18.0</td><td>42.9</td><td>25.7</td></tr><tr><td>Gemini 3.8 Flash</td><td>Frame retrieval</td><td>12.6</td><td>43.1</td><td>22.1</td><td>17.0</td><td>12.0</td><td>10.9</td></tr><tr><td>Gemini 3.8 Flash</td><td>HSG</td><td>32.8</td><td>28.8</td><td>46.1</td><td>20.0</td><td>44.0</td><td>25.7</td></tr></tbody></table><table><caption>Ground-truth ablations with GPT-5.6 Luna on Human-Scene QA 1K</caption><thead><tr><th>Run</th><th>Ground truth substituted</th><th>Accuracy</th><th>Static</th><th>Dynamic</th><th>Virtual</th><th>Abstained</th></tr></thead><tbody><tr><td>HSG</td><td>none (perception)</td><td>28.2</td><td>16.5</td><td>38.7</td><td>21.4</td><td>34.9</td></tr><tr><td>A1</td><td>GT human–scene alignment</td><td>29.7</td><td>16.0</td><td>43.6</td><td>19.7</td><td>37.8</td></tr><tr><td>A2</td><td>GT human–scene alignment, GT human poses</td><td>36.3</td><td>15.5</td><td>51.8</td><td>28.3</td><td>33.7</td></tr><tr><td>A3</td><td>GT human–scene alignment, GT human detections, GT human poses</td><td>41.5</td><td>14.5</td><td>58.4</td><td>35.1</td><td>26.3</td></tr><tr><td>A4</td><td>GT 2D object boxes</td><td>35.1</td><td>26.0</td><td>43.6</td><td>29.4</td><td>25.8</td></tr><tr><td>A5</td><td>GT 2D object boxes, GT 3D object boxes</td><td>48.4</td><td>52.5</td><td>55.8</td><td>36.6</td><td>15.4</td></tr><tr><td>A6</td><td>GT 2D object boxes, GT 3D object boxes, GT human–scene alignment, GT human detections, GT human poses</td><td>72.9</td><td>53.5</td><td>84.2</td><td>69.4</td><td>6.9</td></tr><tr><td>A7</td><td>GT 2D object boxes, GT 3D object boxes, GT human–scene alignment, GT human detections, GT human poses, Direct object IDs (no description grounding)</td><td>92.6</td><td>94.0</td><td>94.4</td><td>89.4</td><td>1.1</td></tr></tbody></table><table><caption>Accuracy (%) per question family, Human-Scene QA 1K</caption><thead><tr><th>Run</th><th>Object layout</th><th>Object properties</th><th>Human kinematics</th><th>Human–object</th><th>Virtual pose</th><th>Virtual body shape</th><th>Virtual orientation</th><th>Virtual location</th></tr></thead><tbody><tr><td>GPT-5.6 Luna, frame retrieval</td><td>10.7</td><td>16.0</td><td>10.4</td><td>32.7</td><td>16.7</td><td>0.0</td><td>28.1</td><td>24.0</td></tr><tr><td>GPT-5.6 Luna, HSG</td><td>13.3</td><td>26.0</td><td>31.1</td><td>41.9</td><td>8.7</td><td>25.0</td><td>43.7</td><td>20.8</td></tr><tr><td>Gemini 3.8 Flash, frame retrieval</td><td>16.7</td><td>18.0</td><td>4.4</td><td>15.2</td><td>14.3</td><td>0.0</td><td>15.6</td><td>10.4</td></tr><tr><td>Gemini 3.8 Flash, HSG</td><td>17.3</td><td>28.0</td><td>39.3</td><td>46.0</td><td>17.5</td><td>31.2</td><td>42.2</td><td>21.9</td></tr><tr><td>A3</td><td>12.7</td><td>20.0</td><td>75.6</td><td>51.1</td><td>28.6</td><td>34.4</td><td>56.2</td><td>30.2</td></tr><tr><td>A5</td><td>50.0</td><td>60.0</td><td>33.3</td><td>65.4</td><td>22.2</td><td>46.9</td><td>48.4</td><td>40.6</td></tr><tr><td>A6</td><td>48.7</td><td>68.0</td><td>88.9</td><td>82.2</td><td>57.1</td><td>89.1</td><td>79.7</td><td>65.6</td></tr></tbody></table></noscript>
+<!-- /seo:static -->
 </main>
 <footer class="site-footer">
   <div class="wrap">
