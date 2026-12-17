@@ -282,7 +282,6 @@ td .best { font-weight: 760; }
 .ans .lbl { font: 700 .72rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--green); }
 .ans .val { font-weight: 720; }
 .ans .tol { color: var(--muted); font-size: .86rem; }
-.hidden-ans .ans .val, .hidden-ans .ans .tol { filter: blur(6px); user-select: none; }
 
 /* ---------------------------------------------------------------- citation & code */
 .code { position: relative; border: 1px solid var(--line); border-radius: 10px; background: #0F2230; color: #E6EEF4; overflow: hidden; }
@@ -333,3 +332,18 @@ td .best { font-weight: 760; }
 @media (max-width: 680px) { .embed iframe { height: 72vh; } .stat { padding: 14px; } .stat .lbl { font-size: .84rem; } }
 .two-col > *, .grid-2 > *, .grid-3 > *, .grid-4 > *, .hero > * { min-width: 0; }
 .kv dd { min-width: 0; overflow-wrap: anywhere; }
+
+/* Home: method cards and single-chart sections */
+.card-img { display: block; width: 100%; height: auto; border-radius: 8px; margin-top: 14px; }
+.card .more { display: inline-block; margin-top: 4px; }
+.chart-card.narrow { max-width: 860px; margin-left: auto; margin-right: auto; }
+.tease { align-items: center; }
+.tease h3 { font-size: 1.3rem; }
+
+/* Dataset: quick links and collapsible file format */
+.quick .card h3 { font-size: 1.25rem; }
+details.fields { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; padding: 14px 18px; }
+details.fields summary { cursor: pointer; font-weight: 650; }
+details.fields[open] summary { margin-bottom: 10px; }
+.more-filters { margin-top: 6px; }
+.more-filters summary { cursor: pointer; font-weight: 650; font-size: .9rem; color: var(--blue-ink); padding: 6px 0; }

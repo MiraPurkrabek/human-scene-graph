@@ -11,7 +11,7 @@
   // precomputed search text
   const hay = Qs.map(q => (q.g.map(s => s[1]).join('') + ' ' + (q.o ? q.o.map(o => o[0]).join(' ') : '') + ' ' + (q.a || '') + ' ' + D.sequences[q.s].name + ' ' + q.i).toLowerCase());
 
-  const state = { text: '', type: '', family: '', schema: '', kind: '', perc: '', seq: '', q: '', reveal: false, compact: false, sort: 'seq' };
+  const state = { text: '', type: '', family: '', schema: '', kind: '', perc: '', seq: '', q: '', compact: false, sort: 'seq' };
   const P = new URLSearchParams(location.search);
   for (const k of Object.keys(state)) if (P.has(k)) state[k] = typeof state[k] === 'boolean' ? P.get(k) === '1' : P.get(k);
   if (state.seq) state.seq = String(state.seq);
@@ -53,7 +53,8 @@
     fillSelect($('f-kind'), D.kinds, 'answer types', state.kind, facet('kind', q => D.kinds[q.k]));
     fillSelect($('f-perc'), Object.keys(PERC), 'perception', state.perc, facet('perc', q => D.schemas[q.c].perception), x => x, x => PERC[x]);
     fillSelect($('f-seq'), D.sequences, 'sequences', state.seq, facet('seq', q => String(D.sequences[q.s].n)), s => String(s.n), s => `#${String(s.n).padStart(2, '0')} ${s.name} · ${s.scenario}`);
-    $('f-text').value = state.text; $('f-reveal').checked = state.reveal; $('f-compact').checked = state.compact; $('sort').value = state.sort;
+    $('f-text').value = state.text; $('f-compact').checked = state.compact; $('sort').value = state.sort;
+    if (state.family || state.kind !== '' || state.perc || state.compact) $('more-filters').open = true;
   }
   function active() {
     const chips = [];
@@ -83,7 +84,7 @@
       if (!ids.length) $('list').innerHTML = '<div class="empty">No question matches these filters. <button type="button" class="chip" id="reset2">Reset filters</button></div>';
     }
     const next = ids.slice(shown, shown + PAGE);
-    $('list').insertAdjacentHTML('beforeend', next.map(i => HSGQ.card(Qs[i], D, { reveal: state.reveal || !!state.q, compact: state.compact, link: true, base: '../' })).join(''));
+    $('list').insertAdjacentHTML('beforeend', next.map(i => HSGQ.card(Qs[i], D, { compact: state.compact, link: true, base: '../' })).join(''));
     shown += next.length;
     $('more').hidden = shown >= ids.length;
     $('more').textContent = `Show ${Math.min(PAGE, ids.length - shown)} more (${(ids.length - shown).toLocaleString()} left)`;
@@ -102,7 +103,6 @@
   $('f-perc').onchange = e => set('perc', e.target.value);
   $('f-seq').onchange = e => set('seq', e.target.value);
   let tt; $('f-text').oninput = e => { clearTimeout(tt); tt = setTimeout(() => set('text', e.target.value), 180); };
-  $('f-reveal').onchange = e => set('reveal', e.target.checked);
   $('f-compact').onchange = e => set('compact', e.target.checked);
   $('sort').onchange = e => set('sort', e.target.value);
   $('more').onclick = () => render(false);

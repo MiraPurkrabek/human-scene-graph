@@ -94,3 +94,19 @@ body.viewer { background: #F3F6F9; }
   .tools button, .tools a { flex: none; }
   .embed-mode .topbar { padding: 6px; }
 }
+
+/* Agent tool calls */
+.abox p.note { color: var(--orange-ink, #A85A28); }
+details.how { margin: 10px 0 4px; font-size: .86rem; }
+details.how summary { cursor: pointer; font-weight: 650; color: var(--blue-ink, #2B7AB0); }
+details.how p { color: var(--muted); margin: 6px 0 0; }
+ol.trace { list-style: none; margin: 6px 0 0; padding: 0; border-left: 2px solid var(--line); }
+ol.trace > li { padding: 2px 0 8px 12px; position: relative; }
+ol.trace > li::before { content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--blue-light, #90BAD5); }
+ol.trace .turn { font: 700 .66rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+ol.trace .call { font-size: .82rem; line-height: 1.35; margin: 3px 0; }
+ol.trace code { font: 650 .8rem var(--mono); color: var(--ink); background: var(--panel); border-radius: 4px; padding: 0 4px; }
+ol.trace .args { color: var(--muted); }
+ol.trace .out { color: var(--ink); padding-left: 10px; }
+button.oid { font: 650 .78rem var(--mono); color: var(--blue-ink, #2B7AB0); background: #E7F1F9; border: 0; border-radius: 4px; padding: 0 4px; cursor: pointer; }
+button.oid:hover { background: var(--blue-light, #90BAD5); color: #fff; }

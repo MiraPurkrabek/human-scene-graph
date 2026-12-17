@@ -231,6 +231,29 @@ function unitFor(it) {
   return /distance|height|position/.test(it.schema) ? ' m' : '';
 }
 function schemaName(id) { return id.replace(/\./g, ' · ').replace(/_/g, ' '); }
+const HOW = `<details class="how"><summary>How does the agent answer?</summary>
+  <p>The agent is a frozen VLM (GPT-5.6 Luna) that never sees an image. It gets the question and read-only tools over the Human-Scene Graph: inspect the graph, read object and person descriptions, measure distances, directions and joint positions at an instant or over a time window, and create virtual humans for “what if?” questions. Tools return measurements, never answers. The agent decides what to call, often several tools per turn, and writes the answer with a short justification.</p>
+  <p>Here the graph holds ground-truth geometry, so perception errors are removed (ablation A6, 72.9% on the 1K subset): what remains is matching the question's descriptions to objects and reasoning over the measurements. A7 also gives the agent the intended object IDs (92.6%).</p></details>`;
+function objRef(id) {
+  return `<button type="button" class="oid" data-obj="${id}">#${id}</button>`;
+}
+function argsHTML(c) {
+  return esc(c.args).replace(/#(\d+)/g, (m, id) => objRef(id));
+}
+function agentBox(it) {
+  const t = it.trace;
+  if (!t) {
+    return `<div class="abox"><span class="k">Agent on ground-truth geometry and IDs (A7)</span><span class="v">${fmtA7(it.a7.answer)}${typeof it.a7.answer === 'number' ? unitFor(it) : ''}</span> <span class="t">· ${it.a7.correct ? '✓ correct' : '✗ wrong'} · ${it.a7.tools} tool call${it.a7.tools === 1 ? '' : 's'}</span>
+      <p>“${esc(it.a7.justification)}”</p><p class="small">The tool calls of this run were not saved; examples 1–3 show them.</p></div>${HOW}`;
+  }
+  const unit = /^[0-9.]+$/.test(t.answer) ? unitFor(it) : '';
+  const steps = t.steps.map((st, i) => `<li><span class="turn">Turn ${i + 1}</span>${st.map(c => `<div class="call"><code>${esc(c.tool)}</code>${c.args ? ` <span class="args">(${argsHTML(c)})</span>` : ''}<div class="out">→ ${esc(c.out)}</div></div>`).join('')}</li>`).join('');
+  return `<div class="abox"><span class="k">Agent on ground-truth geometry (A6)</span><span class="v">${esc(t.answer)}${unit}</span> <span class="t">· ${t.correct ? '✓ correct' : '✗ wrong'} · ${t.calls} tool calls in ${t.steps.length} turns</span>
+      <p>“${esc(t.justification)}”</p>${t.note ? `<p class="note">${esc(t.note).replace(/#(\d+)/g, (m, id) => objRef(id))}${t.correct ? ' The selected answer is still correct, but matching descriptions to objects is one of the remaining bottlenecks.' : ''}</p>` : ''}</div>
+    ${HOW}
+    <h2 style="font-size:.95rem">Tool calls</h2>
+    <ol class="trace">${steps}</ol>`;
+}
 function panel(it) {
   const typ = it.schema.startsWith('virtual') ? 'virtual' : 'dynamic';
   const q = it.question.map(([r, t]) => r === 'plain' ? esc(t) : `<span class="slot r-${r}">${esc(t)}</span>`).join('');
@@ -244,12 +267,11 @@ function panel(it) {
     <div class="reveal">${opts}</div>
     <div class="answers">
       <div class="abox ref"><span class="k">Reference answer</span><span class="v">${esc(ref)}</span> <span class="t">· tolerance ${esc(it.tolerance)}</span></div>
-      <div class="abox"><span class="k">Agent on ground-truth HSG (A7)</span><span class="v">${fmtA7(it.a7.answer)}${typeof it.a7.answer === 'number' ? unitFor(it) : ''}</span> <span class="t">· ${it.a7.correct ? '✓ correct' : '✗ wrong'} · ${it.a7.tools} tool call${it.a7.tools === 1 ? '' : 's'}</span>
-        <p>“${esc(it.a7.justification)}”</p></div>
+      ${agentBox(it)}
     </div>
     <h2 style="font-size:.95rem">Referenced objects</h2>
     <ul class="objlist">${refObjs.map(o => `<li><button type="button" data-obj="${o.id}"><span class="id">#${o.id}</span><span>${esc(o.label)}</span></button></li>`).join('')}</ul>
-    <p class="panel-foot">Scene: ground-truth 3D object boxes and body poses from NymeriaPlus, as stored in the HSG used by ablation A7 (GT geometry + GT grounding). ${it.objects.length} objects in this scene. <a href="../explorer/?q=${encodeURIComponent(it.instance)}" target="_top">Open in the question explorer</a>.</p>`;
+    <p class="panel-foot">Scene: ground-truth 3D object boxes and body poses from NymeriaPlus. ${it.objects.length} objects in this scene. <a href="../explorer/?q=${encodeURIComponent(it.instance)}" target="_top">Open in the question explorer</a>.</p>`;
 }
 function showObj(o) {
   const el = $('objinfo');
@@ -302,7 +324,7 @@ $('next').onclick = () => select(cur + 1);
 $('handle').onclick = () => { const p = $('panel'); const c = p.classList.toggle('collapsed'); $('handle').setAttribute('aria-expanded', !c); };
 $('panel-body').addEventListener('click', (e) => {
   const b = e.target.closest('[data-obj]'); if (!b) return;
-  const o = items[cur].objects.find(x => x.id === +b.dataset.obj); showObj(o);
+  const o = items[cur].objects.find(x => x.id === +b.dataset.obj); if (!o) return; showObj(o);
   const c = vec(o.center); flyTo(c.clone().add(new THREE.Vector3(1.4, -2, 1.4)), c);
 });
 addEventListener('keydown', (e) => {
@@ -337,7 +359,7 @@ function loop(now) {
 }
 fetch('../assets/data/scenes.json').then(r => r.json()).then(d => {
   DATA = d; items = d.items;
-  $('chips').innerHTML = items.map((it, i) => `<button type="button" role="tab" aria-selected="false">${i + 1}. ${esc(it.seq.split(' ')[0])}${it.schema.startsWith('virtual') ? '<span class="v">virtual</span>' : ''}${it.frames.length > 1 ? `<span class="v" style="color:inherit;opacity:.7">${it.frames.length}f</span>` : ''}</button>`).join('');
+  $('chips').innerHTML = items.map((it, i) => `<button type="button" role="tab" aria-selected="false">${i + 1}. ${esc(it.seq.split(' ')[0])} ${esc((it.seq.split(' ')[1] || '')[0] || '')}.${it.schema.startsWith('virtual') ? '<span class="v">virtual</span>' : ''}${it.frames.length > 1 ? `<span class="v" style="color:inherit;opacity:.7">${it.frames.length}f</span>` : ''}</button>`).join('');
   $('chips').querySelectorAll('button').forEach((b, i) => b.onclick = () => select(i));
   resize();
   const ex = Math.max(1, Math.min(items.length, +(params.get('ex') || 1)));

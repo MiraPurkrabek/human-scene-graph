@@ -3,7 +3,7 @@
   const $ = (id) => document.getElementById(id);
   const esc = HSGQ.esc;
   const [st, R] = await Promise.all([HSGF.getJSON('../assets/data/stats.json'), HSGF.getJSON('../assets/data/results.json')]);
-  const Q = await HSGF.getJSON('../assets/data/questions.json');
+  const Q = await HSGF.getJSON('../assets/data/sample.json');
   const seqs = Q.sequences;
   const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 
@@ -92,7 +92,7 @@
     const m = SEQ_M.find(x => x[0] === sk);
     HSGC.vbars($('seq-chart'), {
       cats: seqs.map(s => s.n), groups: [{ key: 'v', name: m[1], color: C.blueMid, values: seqs.map(m[2]) }],
-      height: 270, xLabel: 'Sequence (Table S1)', yLabel: m[1], valueFormat: m[3],
+      height: 270, xLabel: 'Sequence', yLabel: m[1], valueFormat: m[3],
       tipTitle: (c, i) => `#${seqs[i].n} ${seqs[i].name}`,
       tipExtra: (c, i) => { const s = seqs[i]; return row('Scenario', s.scenario) + row('Duration', mmss(s.duration_s)) + row('Path', s.path_m + ' m') + row('Objects raw / eligible', `${s.raw} / ${s.eligible}`) + row('Questions 5K / 1K', `${s.q5k} / ${s.q1k}`); },
     });
@@ -101,55 +101,6 @@
   drawSeq();
   HSGC.table($('seq-table'), ['#', 'Participant', 'ID', 'Scenario', 'Duration', 'Raw obj.', 'Eligible', 'Path (m)', '5K', '1K'],
     seqs.map(s => [s.n, s.name, s.sid, s.scenario, mmss(s.duration_s), s.raw, s.eligible, s.path_m, s.q5k, s.q1k]));
-
-  /* object selection */
-  const SEL = [['Eligible', C.blue], ['Failed eligibility', C.blueLight], ['Removed by F2', C.orange], ['Removed by F1', C.grayLight]];
-  let selMode = 'count';
-  const drawSel = () => {
-    const tot = seqs.map((s, i) => d3.sum(SEL, ([k]) => R.object_selection[k][i]));
-    HSGC.vbars($('sel-chart'), {
-      cats: seqs.map(s => s.n), stack: true, showTotal: selMode === 'count', height: 300, xLabel: 'Sequence (Table S1)',
-      yLabel: selMode === 'count' ? 'Objects' : 'Share of raw objects (%)', max: selMode === 'count' ? null : 100, headroom: 1,
-      groups: SEL.map(([k, c]) => ({ key: k, name: k, color: c, values: R.object_selection[k].map((v, i) => selMode === 'count' ? v : +(100 * v / tot[i]).toFixed(1)) })),
-      valueFormat: v => selMode === 'count' ? v : v + '%', tipTitle: (c, i) => `#${seqs[i].n} ${seqs[i].name}`,
-    });
-  };
-  HSGC.seg($('sel-ctl'), [['count', 'Objects'], ['pct', 'Share (%)']], selMode, k => { selMode = k; drawSel(); });
-  HSGC.legend($('sel-ctl'), SEL.map(([k, c]) => ({ name: k, color: c })));
-  $('sel-ctl').querySelector('.legend').style.padding = '0 0 0 8px';
-  drawSel();
-  HSGC.table($('sel-table'), ['#', 'Participant'].concat(SEL.map(s => s[0])), seqs.map((s, i) => [s.n, s.name].concat(SEL.map(([k]) => R.object_selection[k][i]))));
-
-  /* threshold example (Fig. S3) */
-  (() => {
-    const el = $('thr');
-    const d = R.threshold_example, thr = 1.3, tol = Math.max(.05, .05 * thr);
-    const labels = ['tall narrow framed artwork with colorful abstract markings', 'black high-back wheeled office chair', 'rectangular framed floral artwork with yellow flowers', 'tall narrow dark rectangular wall panel', 'light rectangular wall plaque with a message about home', 'large white top-loading washing machine with the open lid', 'irregular gray wall decoration with layered folds', 'large light-wood foosball table'];
-    const draw = () => {
-      const width = Math.max(320, el.clientWidth), height = 170, m = { l: 20, r: 20, t: 34, b: 42 };
-      el.innerHTML = '';
-      const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${width} ${height}`);
-      const x = d3.scaleLinear().domain([0, 5]).range([m.l, width - m.r]);
-      const y0 = height - m.b;
-      svg.append('rect').attr('x', x(0)).attr('y', m.t - 10).attr('width', x(thr) - x(0)).attr('height', y0 - m.t + 10).attr('fill', C.bluePastel).attr('opacity', .45);
-      svg.append('rect').attr('x', x(thr - tol)).attr('y', m.t - 10).attr('width', x(thr + tol) - x(thr - tol)).attr('height', y0 - m.t + 10).attr('fill', C.orange).attr('opacity', .2);
-      svg.append('line').attr('x1', x(thr)).attr('x2', x(thr)).attr('y1', m.t - 14).attr('y2', y0).attr('stroke', C.ink).attr('stroke-width', 2);
-      svg.append('text').attr('class', 'dlabel').attr('x', x(thr) + 6).attr('y', m.t - 4).text(`threshold 1.3 m ± ${tol.toFixed(3)} m`);
-      svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${y0})`).call(d3.axisBottom(x).ticks(5).tickFormat(v => v + ' m'));
-      svg.append('text').attr('class', 'axis-label').attr('x', width / 2).attr('y', height - 6).attr('text-anchor', 'middle').text('Distance to the anchor object');
-      const order = d.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]);
-      order.forEach(([v, i], k) => {
-        const yy = y0 - 22 - (k % 3) * 24, inside = v <= thr;
-        svg.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', yy).attr('y2', y0).attr('stroke', C.line);
-        const c = svg.append('circle').attr('cx', x(v)).attr('cy', yy).attr('r', 11).attr('fill', inside ? C.blue : '#fff').attr('stroke', inside ? C.blueMid : C.blueLight).attr('stroke-width', 2);
-        svg.append('text').attr('x', x(v)).attr('y', yy + 4).attr('text-anchor', 'middle').attr('font-size', 11.5).attr('font-weight', 760).attr('fill', inside ? '#fff' : C.blueMid).attr('pointer-events', 'none').text(i + 1);
-        const h = (ev) => HSGC.showTip(`<div class="tt-head">Option ${i + 1}</div>${labels[i]}` + row('Distance', v.toFixed(2) + ' m') + row('Answer', inside ? 'within 1.3 m ✓' : 'outside'), ev, el);
-        c.on('mousemove', h).on('touchstart', h, { passive: true }).on('mouseleave', HSGC.hideTip);
-      });
-    };
-    draw();
-    new ResizeObserver(() => draw()).observe(el);
-  })();
 
   /* internal download counter: dataset/?stats=1 */
   if (new URLSearchParams(location.search).has('stats')) {

@@ -23,7 +23,7 @@ def tolerance_text(r):
     ref = abs(float(t.get('reference_value', a.get('public_value', 0)) or 0))
     units = t.get('units') or a.get('units') or ''
     if units == 'deg':
-        # The released data uses a 10° floor; Table S5 of the paper says 12° (a typo).
+        # Angles: 10° absolute floor or 5% of the reference.
         tol = max(float(t.get('absolute_floor', 10.0)), 0.05 * ref)
         return '± %s°' % fmt_num(tol)
     tol = max(float(t.get('absolute_floor', 0.05)), 0.05 * ref)

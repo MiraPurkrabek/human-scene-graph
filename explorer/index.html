@@ -44,9 +44,7 @@
       <a href="../dataset/">Dataset</a>
       <a href="./">Explorer</a>
       <a href="../viewer/">3D viewer</a>
-      <a href="../method/">Method</a>
       <a href="../results/">Results</a>
-      <a href="../perception/">Perception</a>
       <a href="../#cite">Cite</a>
     </nav>
   </div>
@@ -55,7 +53,7 @@
 <div class="wrap page-hero" style="padding-bottom:24px">
   <div class="crumbs"><a href="../">Human-Scene Graph</a> / <a href="../dataset/">Dataset</a> / Explorer</div>
   <h1>Question explorer</h1>
-  <p class="lead">All 5,000 questions of Human-Scene QA 5K as a model sees them, with colored placeholders. Filter, search, reveal answers, and share a link: the filters live in the URL.</p>
+  <p class="lead">All 5,000 questions of Human-Scene QA 5K as a model sees them, with colored placeholders. Filter, search and share a link: the filters live in the URL.</p>
   <div class="mt-1" id="legend"></div>
 </div>
 <div class="wrap ex">
@@ -64,13 +62,15 @@
     <input type="search" id="f-text" placeholder="e.g. sofa, left wrist, 2.5 m" autocomplete="off">
     <span class="lab">Question type</span>
     <div class="chips" id="f-type"></div>
-    <label for="f-family">Family</label><select id="f-family"></select>
     <label for="f-schema">Schema</label><select id="f-schema"></select>
-    <label for="f-kind">Answer type</label><select id="f-kind"></select>
-    <label for="f-perc">Perception needed</label><select id="f-perc"></select>
     <label for="f-seq">Sequence</label><select id="f-seq"></select>
-    <label class="switch" style="text-transform:none;font:inherit;letter-spacing:0;color:var(--ink)"><input type="checkbox" id="f-reveal"> Show all answers</label>
-    <label class="switch" style="text-transform:none;font:inherit;letter-spacing:0;color:var(--ink)"><input type="checkbox" id="f-compact"> Compact placeholders</label>
+    <details class="more-filters" id="more-filters">
+      <summary>More filters</summary>
+      <label for="f-family">Family</label><select id="f-family"></select>
+      <label for="f-kind">Answer type</label><select id="f-kind"></select>
+      <label for="f-perc">Perception needed</label><select id="f-perc"></select>
+      <label class="switch" style="text-transform:none;font:inherit;letter-spacing:0;color:var(--ink)"><input type="checkbox" id="f-compact"> Compact placeholders</label>
+    </details>
     <div class="row"><button type="button" class="btn" id="reset" style="min-height:38px;padding:7px 12px">Reset</button><button type="button" class="btn" id="random" style="min-height:38px;padding:7px 12px">↻ Random question</button></div>
   </aside>
   <section aria-label="Questions">
@@ -94,7 +94,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>Human-Scene Graph · Qualcomm XR Labs &amp; <a href="https://vrg.fel.cvut.cz/">VRG, CTU in Prague</a></span>
-    <nav aria-label="Footer"><a href="../">Overview</a><a href="../dataset/#download">Download</a><a href="../viewer/">3D viewer</a><a href="../#cite">Cite</a></nav>
+    <nav aria-label="Footer"><a href="../dataset/">Dataset</a><a href="../explorer/">Explorer</a><a href="../viewer/">3D viewer</a><a href="../results/">Results</a><a href="../perception/">Perception</a><a href="https://github.com/MiraPurkrabek/human-scene-graph">GitHub</a></nav>
   </div>
 </footer>
 <script src="../assets/js/qa.js"></script>

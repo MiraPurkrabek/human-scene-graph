@@ -27,9 +27,7 @@
       <a href="../dataset/">Dataset</a>
       <a href="../explorer/">Explorer</a>
       <a href="../viewer/">3D viewer</a>
-      <a href="../method/">Method</a>
       <a href="./">Results</a>
-      <a href="../perception/">Perception</a>
       <a href="../#cite">Cite</a>
     </nav>
   </div>
@@ -38,16 +36,15 @@
 <div class="wrap page-hero">
   <div class="crumbs"><a href="../">Human-Scene Graph</a> / Results</div>
   <h1>Results</h1>
-  <p class="lead">All numbers are accuracy (%) with abstentions counted as errors, unless stated. The main comparison uses all 5,000 questions with GPT-5.6 Luna; model comparisons and ablations use the fixed 1K subset. <span class="c-hum">HSG</span> is magenta with circles, <span class="c-obj">frame retrieval</span> blue with squares.</p>
-  <nav class="toc" aria-label="On this page"><a href="#main-results">Baselines</a><a href="#models">Across VLMs</a><a href="#scaling">Cost &amp; scale</a><a href="#ablation">GT ablations</a><a href="#families">Families</a><a href="#schemas">Per schema</a><a href="#stability">Stability</a><a href="#tolerance">Tolerance</a><a href="#representation">Representation</a></nav>
+  <p class="lead">The headline numbers, as accuracy (%) with abstentions counted as errors. The baseline comparison uses all 5,000 questions with GPT-5.6 Luna; model comparisons and ablations use the fixed 1K subset. <span class="c-hum">HSG</span> is magenta with circles, <span class="c-obj">frame retrieval</span> blue with squares.</p>
+  <nav class="toc" aria-label="On this page"><a href="#main-results">Baselines</a><a href="#models">Across VLMs</a><a href="#ablation">Ablations</a><a href="#families">Question families</a></nav>
 </div>
 
 <section class="section" id="main-results">
   <div class="wrap">
     <div class="section-head"><div>
-      <span class="eyebrow">Table 2 · 5K</span>
-      <h2>HSG versus visual baselines</h2>
-      <p>HSG reaches 30.0% overall and 41.2% on dynamic questions, +9.8 and +15.8 pp over frame retrieval. The retrieval agent abstains less but is less accurate on the questions it answers, suggesting overconfidence.</p>
+      <h2>Baselines</h2>
+      <p>HSG reaches 30.0% overall and 41.2% on dynamic questions, +9.8 and +15.8 pp over frame retrieval with the same VLM.</p>
     </div></div>
     <figure class="chart-card">
       <div class="chart-controls" id="main-ctl"></div>
@@ -60,8 +57,7 @@
 <section class="section alt" id="models">
   <div class="wrap">
     <div class="section-head"><div>
-      <span class="eyebrow">Table 3 · 1K</span>
-      <h2>Every paired VLM improves</h2>
+      <h2>Across VLMs</h2>
       <p>HSG more than doubles Gemini 3.8 Flash (12.6 → 32.8%). Rankings change with the representation: Gemini leads with HSG but trails with frame retrieval, so which model is best depends on how well it uses tools. Text-only models run only with HSG.</p>
     </div></div>
     <div class="grid-2">
@@ -80,27 +76,11 @@
   </div>
 </section>
 
-<section class="section" id="scaling">
-  <div class="wrap">
-    <div class="section-head"><div>
-      <span class="eyebrow">Table S9 · 1K</span>
-      <h2>Tools beat scale on cost</h2>
-      <p>Smaller models with HSG outperform larger frame-retrieval agents at a fraction of the answering cost. Each line links the same model with frame retrieval (square) and HSG (circle).</p>
-    </div></div>
-    <figure class="chart-card">
-      <div class="chart-controls" id="scal-ctl"></div>
-      <div class="chart-body" id="scal-chart"></div>
-      <div id="scal-table"></div>
-    </figure>
-  </div>
-</section>
-
 <section class="section alt" id="ablation">
   <div class="wrap">
     <div class="section-head"><div>
-      <span class="eyebrow">Table 4 · 1K</span>
-      <h2>Perception is the bottleneck</h2>
-      <p>Substituting ground truth (✓) for perception components, GPT-5.6 Luna rises from 28.2% to 72.9% with all GT geometry (A6) and 92.6% with direct object IDs (A7). 3D object boxes and human poses matter most; grounding objects from descriptions costs another 19.7 pp. Auditing A7's 74 failures reveals output-format inconsistencies alongside errors in tool use and geometric interpretation.</p>
+      <h2>Ablations</h2>
+      <p>Perception is the bottleneck. Substituting ground truth (✓) for perception components, GPT-5.6 Luna rises from 28.2% to 72.9% with all GT geometry (A6) and 92.6% with direct object IDs (A7). 3D object boxes and human poses matter most; grounding objects from descriptions costs another 19.7 pp. The <a href="../viewer/">3D viewer</a> shows how the agent answers on ground-truth geometry.</p>
     </div></div>
     <div class="chart-controls" id="abl-ctl" style="padding:0 0 12px"></div>
     <div class="tbl-wrap"><table class="abl" id="abl-table"></table></div>
@@ -111,9 +91,8 @@
 <section class="section" id="families">
   <div class="wrap">
     <div class="section-head"><div>
-      <span class="eyebrow">Figs. S12, S13 · 1K</span>
-      <h2>Where the gains come from</h2>
-      <p>Accuracy per question family. Toggle series; hover a spoke for values. The outer arcs mark object-only (light blue), human (dark blue) and virtual (blue) families.</p>
+      <h2>Question families</h2>
+      <p>Where the gains come from: accuracy per question family. Toggle series; hover a spoke for values. The outer arcs mark object-only (light blue), human (dark blue) and virtual (blue) families.</p>
     </div></div>
     <figure class="chart-card">
       <div class="chart-controls" id="rad-ctl"></div>
@@ -124,83 +103,11 @@
   </div>
 </section>
 
-<section class="section alt" id="schemas">
-  <div class="wrap">
-    <div class="section-head"><div>
-      <span class="eyebrow">Per schema · 5K</span>
-      <h2>All 24 schemas</h2>
-      <p>GPT-5.6 Luna. HSG wins most clearly on body measurements, joint distances and head-relative directions; option questions about closest objects remain hard because HSG abstains more often. Hover for abstentions and answered accuracy.</p>
-    </div></div>
-    <figure class="chart-card">
-      <div class="chart-controls" id="sch-ctl"></div>
-      <div class="legend"><span><i class="sw" style="background:#9AA9B5"></i>Fixed frames</span><span><i class="sw" style="background:#469ED7"></i>Frame retrieval</span><span><i class="sw" style="background:#C746D7"></i>HSG</span></div>
-      <div class="chart-body" id="sch-chart"></div>
-      <div id="sch-table"></div>
-    </figure>
-  </div>
-</section>
-
-<section class="section" id="stability">
-  <div class="wrap">
-    <div class="section-head"><div>
-      <span class="eyebrow">Fig. 6, Fig. S14</span>
-      <h2>Sequence diversity matters</h2>
-      <p>Evaluation on a single sequence can reverse the method ranking; the ±1 SD bands separate at about five sequences. Question subsets that keep all 30 sequences preserve the HSG advantage down to a few hundred questions.</p>
-    </div></div>
-    <div class="grid-2">
-      <figure class="chart-card">
-        <header><h3>Adding sequences</h3><p>Fig. 6a · mean ± 1 SD over 100 random sequence orders, 5K</p></header>
-        <div class="chart-body" id="st-seq"></div>
-      </figure>
-      <figure class="chart-card">
-        <header><h3>Fewer questions</h3><p>Fig. 6b · question subsets keeping all 30 sequences, 5K</p></header>
-        <div class="chart-body" id="st-q"></div>
-      </figure>
-    </div>
-    <figure class="chart-card mt-2">
-      <header><h3>Per-sequence accuracy</h3><p>Fig. S14B · GPT-5.6 Luna on all 5,000 questions; sequence numbers from Table S1</p></header>
-      <div class="legend"><span><i class="sw" style="background:#469ED7"></i>Frame retrieval</span><span><i class="sw" style="background:#C746D7"></i>HSG</span></div>
-      <div class="chart-body" id="perseq"></div>
-      <div id="perseq-table"></div>
-    </figure>
-    <figure class="chart-card mt-2">
-      <header><h3>Stability across models</h3><p>Fig. S14A · mean pooled accuracy ± 1 SD over 100 random sequence orders, 1K</p></header>
-      <div class="chart-controls" id="sm-tog"></div>
-      <div class="chart-body" id="st-models"></div>
-    </figure>
-  </div>
-</section>
-
-<section class="section alt" id="tolerance">
-  <div class="wrap">
-    <div class="section-head"><div>
-      <span class="eyebrow">Table S11 · 1K</span>
-      <h2>Scoring tolerance</h2>
-      <p>Overall accuracy re-scored with tighter or looser numeric tolerances (absolute floor / relative allowance); the benchmark default is 5 cm / 5%. HSG's lead over frame retrieval grows with tolerance, and even ground-truth geometry (A6) loses accuracy at 1 cm / 1%.</p>
-    </div></div>
-    <figure class="chart-card">
-      <div class="chart-body" id="tol"></div>
-      <div id="tol-table"></div>
-    </figure>
-  </div>
-</section>
-
-<section class="section" id="representation">
-  <div class="wrap">
-    <div class="section-head"><div>
-      <span class="eyebrow">Table S10 · 1K</span>
-      <h2>Links are worth having</h2>
-      <p>Replacing frames with stored coordinates already helps; adding HSG's human–object links gives the best accuracy at 1/1,900 of the storage of the frames.</p>
-    </div></div>
-    <div class="tbl-wrap"><table id="nolinks"></table></div>
-    <p class="small muted mt-1">Camera contributions (Table S12) are on the <a href="../perception/#cameras">perception page</a>.</p>
-  </div>
-</section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <span>Human-Scene Graph · Qualcomm XR Labs &amp; <a href="https://vrg.fel.cvut.cz/">VRG, CTU in Prague</a></span>
-    <nav aria-label="Footer"><a href="../">Overview</a><a href="../method/">Method</a><a href="../perception/">Perception</a><a href="../#cite">Cite</a></nav>
+    <nav aria-label="Footer"><a href="../dataset/">Dataset</a><a href="../explorer/">Explorer</a><a href="../viewer/">3D viewer</a><a href="../results/">Results</a><a href="../perception/">Perception</a><a href="https://github.com/MiraPurkrabek/human-scene-graph">GitHub</a></nav>
   </div>
 </footer>
 <script src="../assets/vendor/d3.min.js"></script>

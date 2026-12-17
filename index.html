@@ -24,9 +24,7 @@
       <a href="dataset/">Dataset</a>
       <a href="explorer/">Explorer</a>
       <a href="viewer/">3D viewer</a>
-      <a href="method/">Method</a>
       <a href="results/">Results</a>
-      <a href="perception/">Perception</a>
       <a href="#cite">Cite</a>
     </nav>
   </div>
@@ -42,8 +40,8 @@
       <p class="subtitle">Agentic body-aware spatial reasoning</p>
       <div class="authors">
         <a href="https://mirapurkrabek.github.io/">Miroslav Purkrabek<sup>1,2</sup></a>
-        <span>Shihao Wu<sup>1</sup></span>
-        <a href="https://scholar.google.com/scholar?q=%22Xuepeng+Shi%22">Xuepeng Shi<sup>1</sup></a>
+        <a href="http://shihaowu.net/">Shihao Wu<sup>1</sup></a>
+        <a href="https://scholar.google.com/citations?user=Opn3TyMAAAAJ">Xuepeng Shi<sup>1</sup></a>
         <a href="https://scholar.google.com/citations?user=I8yGMAEAAAAJ">Marco Manfredi<sup>1</sup></a>
       </div>
       <div class="affs">
@@ -71,13 +69,12 @@
   </div>
 </div>
 
-<!-- ============================================================ summary -->
-<section class="section mt-3" id="summary">
+<!-- ============================================================ overview -->
+<section class="section mt-3" id="overview">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow">In one minute</span>
-        <h2>Bodies are part of the scene's geometry</h2>
+        <h2>Overview</h2>
         <p class="lead">AI-glasses assistants and robots must know how far a person reached, how much room they left passing an object, or how a different posture would change the available space. Existing benchmarks test scene geometry and human motion largely in isolation. We test them together, and give frozen VLMs a memory that makes the geometry explicit.</p>
       </div>
     </div>
@@ -88,17 +85,17 @@
         <p class="muted">The first benchmark for body-aware metric spatial reasoning from real long videos. 24 human-designed schemas cover static geometry, dynamic body–scene relations and <span class="c-vir">virtual edits</span> of people. No LLM writes questions or judges answers.</p>
         <span class="more">Dataset &amp; download</span>
       </a>
-      <a class="card hum" href="method/">
+      <a class="card hum" href="#method">
         <span class="num-tag">Method</span>
         <h3>Human-Scene Graph</h3>
         <p class="muted">A persistent metric memory of <span class="c-obj">objects</span> and <span class="c-hum">articulated bodies</span>, built by off-the-shelf perception. A frozen VLM decides what matters; 25 geometric tools do the measuring, including on virtual humans.</p>
         <span class="more">How HSG works</span>
       </a>
-      <a class="card" href="results/">
+      <a class="card" href="#results">
         <span class="num-tag">Findings</span>
         <h3>Every VLM improves</h3>
         <p class="muted">HSG raises accuracy for every paired VLM without fine-tuning, most on dynamic questions (25.4 → 41.2%). Ground-truth ablations point to 3D perception and object grounding as the main bottlenecks.</p>
-        <span class="more">All results</span>
+        <span class="more">Results</span>
       </a>
     </div>
   </div>
@@ -109,9 +106,8 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow">Interactive · 3D</span>
-        <h2>See how a question is built</h2>
-        <p class="lead">Each question is instantiated from ground-truth geometry. Pick an example to see the <span class="c-obj">objects</span>, the <span class="c-hum">person</span> and any <span class="c-vir">virtual edit</span> it refers to, and the measurement behind the reference answer. Drag to orbit, pinch or scroll to zoom.</p>
+        <h2>3D viewer</h2>
+        <p class="lead">Every question is built from ground-truth geometry. Pick an example to see the <span class="c-obj">objects</span>, the <span class="c-hum">person</span> and any <span class="c-vir">virtual edit</span> it refers to, the measurement behind the answer, and the tool calls the agent made. Drag to orbit, pinch or scroll to zoom.</p>
       </div>
       <a class="more" href="viewer/">Open full screen</a>
     </div>
@@ -127,11 +123,10 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow">Benchmark</span>
-        <h2>What Human-Scene QA 5K asks</h2>
-        <p>Three question types, eight families, 24 schemas. Hover or tap a segment for details; click a schema to browse its questions.</p>
+        <h2>Benchmark</h2>
+        <p>Human-Scene QA 5K: three question types, eight families, 24 schemas over 30 real recordings. Hover or tap a segment for details; click a schema to browse its questions.</p>
       </div>
-      <a class="more" href="dataset/#statistics">All statistics</a>
+      <a class="more" href="dataset/">Dataset &amp; statistics</a>
     </div>
     <div class="two-col">
       <figure class="chart-card">
@@ -151,7 +146,7 @@
         <div id="example" aria-live="polite"><div class="qcard muted">Loading a question…</div></div>
         <div class="mt-1" id="legend-slot"></div>
         <div class="callout mt-2">
-          <p><strong>Deterministic scoring.</strong> Free-form answers are correct within a tolerance (5% or an absolute floor, e.g. ± 5 cm; ± 0.5 s for times; the exact hour for clock directions). Option questions need the exact option, set or order. Abstaining counts as wrong.</p>
+          <p><strong>Deterministic scoring.</strong> Numerical answers are correct within a small tolerance; option questions need the exact option, set or order. No LLM judge is involved.</p>
         </div>
         <div class="actions">
           <a class="btn primary" href="explorer/">Explore all 5,000 questions</a>
@@ -167,22 +162,43 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow">Method</span>
-        <h2>A memory the VLM can measure in</h2>
-        <p class="lead">HSG keeps objects' geometry and semantics even when they are out of view, and keeps the full 3D pose history of every person. The VLM never sees an image; it calls tools.</p>
+        <h2>Method</h2>
+        <p class="lead">HSG keeps the geometry and semantics of objects even when they are out of view, and the full 3D pose history of every person. The VLM never sees an image: it asks the memory through tools.</p>
       </div>
-      <a class="more" href="method/">Method details</a>
     </div>
     <figure class="figure">
       <img src="assets/img/hsg-representation.webp" width="1800" height="454" loading="lazy" alt="HSG representation: (a) a naive graph with dense human-object links, (b) a sparse graph with clustered dynamic links, (c) a link value over time compressed with a scene-aware threshold.">
       <figcaption><span class="c-obj">Object nodes</span> and <span class="c-hum">human nodes</span> connected by time-varying links: (a) naive dense links, (b) sparse links clustered over time, (c) compressed link time series with a scene-aware threshold.</figcaption>
     </figure>
-    <ol class="steps mt-2">
-      <li><h4>Perceive</h4><p>Off-the-shelf 3D object detection and human pose estimation run on ego and exo cameras with SLAM poses.</p></li>
-      <li><h4>Build</h4><p>Detections are fused into persistent object nodes and per-person 3D pose tracks in one metric world frame.</p></li>
-      <li><h4>Query</h4><p>A frozen VLM reads the question, grounds people, objects and times, and calls geometric tools.</p></li>
-      <li><h4>Edit &amp; measure</h4><p>For what-if questions, tools create virtual body shapes, poses, locations or orientations, then measure.</p></li>
-    </ol>
+    <div class="grid-3 mt-2">
+      <div class="card obj">
+        <h3>A persistent 3D memory</h3>
+        <p class="muted">Off-the-shelf 3D object detection and human pose estimation run on ego and exo cameras. Their outputs are fused into persistent object nodes and per-person pose tracks in one metric world frame.</p>
+        <a class="more" href="perception/">Perception pipeline</a>
+      </div>
+      <div class="card vir">
+        <h3>Virtual humans</h3>
+        <p class="muted">For “what if?” questions, tools create a temporary copy of a person with a different location, orientation, body shape or pose, check it for collisions, and measure on it.</p>
+        <img class="card-img" src="assets/img/virtual-humans.webp" width="1200" height="670" loading="lazy" alt="An observed person in magenta surrounded by edited virtual bodies in different poses, in a point-cloud scene.">
+      </div>
+      <div class="card hum">
+        <h3>An agent with 25 tools</h3>
+        <p class="muted">Instead of reading the whole graph, a frozen VLM decides which people, objects and times matter and calls deterministic tools: list and describe objects, measure distances, directions and joint positions, find temporal extrema.</p>
+        <a class="more" href="viewer/">See its tool calls in the 3D viewer</a>
+      </div>
+    </div>
+    <div class="two-col mt-3 tease">
+      <div>
+        <h3>Scales with time</h3>
+        <p class="muted">A naive graph links every joint to every object, so it grows with every minute recorded. Sparse links and compression keep a 15-minute recording at about 10&nbsp;MB, 5.9× smaller, for a 1.3&nbsp;pp accuracy cost.</p>
+      </div>
+      <figure class="chart-card">
+        <header><h3>Memory size vs recording length</h3><p>Median and interquartile range across 30 sequences</p></header>
+        <div id="dur-legend"></div>
+        <div class="chart-body" id="dur"></div>
+        <div id="dur-table"></div>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -191,29 +207,20 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow">Results</span>
-        <h2>Same VLM, better memory</h2>
-        <p>Accuracy (%) on Human-Scene QA 5K with GPT-5.6 Luna, and across VLMs on the 1K subset. HSG is shown in <span class="c-hum">magenta (circles)</span>, frame retrieval in <span class="c-obj">blue (squares)</span>.</p>
+        <h2>Results</h2>
+        <p>The same frozen VLM answers more questions correctly when it reasons over HSG than when it retrieves video frames, for every model we paired. Accuracy (%) on Human-Scene QA 1K; HSG in <span class="c-hum">magenta (circles)</span>, frame retrieval in <span class="c-obj">blue (squares)</span>.</p>
       </div>
-      <a class="more" href="results/">All results &amp; ablations</a>
+      <a class="more" href="results/">More results</a>
     </div>
-    <div class="grid-2">
-      <figure class="chart-card">
-        <header><h3>Human-Scene QA 5K</h3><p>GPT-5.6 Luna · choose a question type</p></header>
-        <div class="chart-controls" id="main-ctl"></div>
-        <div class="chart-body" id="main-chart"></div>
-        <div id="main-table"></div>
-      </figure>
-      <figure class="chart-card">
-        <header><h3>Across VLMs</h3><p>Human-Scene QA 1K · frame retrieval → HSG</p></header>
-        <div class="legend">
-          <span><i class="sw" style="background:#469ED7;border-radius:2px"></i>Frame retrieval</span>
-          <span><i class="sw" style="background:#C746D7;border-radius:50%"></i>HSG</span>
-        </div>
-        <div class="chart-body" id="models-chart"></div>
-        <div id="models-table"></div>
-      </figure>
-    </div>
+    <figure class="chart-card narrow">
+      <header><h3>Frame retrieval → HSG, per VLM</h3><p>Human-Scene QA 1K</p></header>
+      <div class="legend">
+        <span><i class="sw" style="background:#469ED7;border-radius:2px"></i>Frame retrieval</span>
+        <span><i class="sw" style="background:#C746D7;border-radius:50%"></i>HSG</span>
+      </div>
+      <div class="chart-body" id="models-chart"></div>
+      <div id="models-table"></div>
+    </figure>
   </div>
 </section>
 
@@ -222,13 +229,12 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow">Takeaways</span>
-        <h2>What we learned</h2>
+        <h2>Takeaways</h2>
       </div>
     </div>
     <ol class="takeaways">
       <li><h3>Explicit geometry helps every VLM</h3><p>HSG improves overall and answered-question accuracy for every paired VLM, and narrows the spread between models, even though perception remains a major bottleneck.</p></li>
-      <li><h3>Perception is the bottleneck</h3><p>Ground-truth ablations lift accuracy from 28.2% to 72.9%, and to 92.6% with direct object IDs. 3D object boxes, human poses and grounding matter most.</p></li>
+      <li><h3>Perception is the bottleneck</h3><p>Ground-truth ablations lift accuracy from 28.2% to 72.9%, and to 92.6% with direct object IDs. 3D object boxes, human poses and grounding matter most. <a href="perception/">Perception pipeline</a></p></li>
       <li><h3>Sequence diversity matters</h3><p>Resampling shows method rankings can reverse on individual recordings. Smaller evaluation subsets should keep broad sequence coverage.</p></li>
       <li><h3>Rankings depend on tool use</h3><p>Gemini 3.8 Flash leads with HSG but trails GPT-5.6 Luna with frame retrieval. The best model depends on how well it uses tools.</p></li>
       <li><h3>Report abstention</h3><p>Abstaining always counts as an error, so guessing can raise accuracy. Report abstention and answered-question accuracy alongside overall accuracy.</p></li>
@@ -242,8 +248,7 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow">Citation</span>
-        <h2>Cite this work</h2>
+        <h2>Citation</h2>
         <p>The paper is in review; the arXiv link will be added here.</p>
       </div>
     </div>
@@ -263,7 +268,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>Human-Scene Graph · Qualcomm XR Labs &amp; <a href="https://vrg.fel.cvut.cz/">VRG, CTU in Prague</a></span>
-    <nav aria-label="Footer"><a href="dataset/">Dataset</a><a href="explorer/">Explorer</a><a href="viewer/">3D viewer</a><a href="perception/">Perception</a><a href="https://github.com/MiraPurkrabek/human-scene-graph">GitHub</a></nav>
+    <nav aria-label="Footer"><a href="dataset/">Dataset</a><a href="explorer/">Explorer</a><a href="viewer/">3D viewer</a><a href="results/">Results</a><a href="perception/">Perception</a><a href="https://github.com/MiraPurkrabek/human-scene-graph">GitHub</a></nav>
   </div>
 </footer>
 
