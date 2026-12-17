@@ -149,7 +149,7 @@ print(q[<span class="tok-s">"answer"</span>], q[<span class="tok-s">"tolerance"<
           <tr><td>Absolute timestamp</td><td>0.5 s; all tied extremum times accepted</td><td class="num">0</td></tr>
           <tr><td>Duration</td><td>max(0.5 s, 5% |y|)</td><td class="num">0</td></tr>
           <tr><td>Interval</td><td>max(0.5 s, 5% Δt) per endpoint</td><td class="num">0</td></tr>
-          <tr><td>Angle</td><td>max(12°, 5% |y|), circular angles use wrapped error</td><td class="num">0 for free response</td></tr>
+          <tr><td>Angle</td><td>max(10°, 5% |y|), circular angles use wrapped error</td><td class="num">0 for free response</td></tr>
           <tr><td>Clock hour</td><td>exact normalized 1–12 hour bin (30° each)</td><td class="num">1 / 12</td></tr>
           <tr><td>Object option</td><td>exact option ID</td><td class="num">1 / n</td></tr>
           <tr><td>Multiple options</td><td>exact set</td><td class="num">1 / C(n, k)</td></tr>
@@ -157,7 +157,7 @@ print(q[<span class="tok-s">"answer"</span>], q[<span class="tok-s">"tolerance"<
         </tbody>
       </table>
     </div>
-    <p class="small muted mt-1">Table S5 of the paper. y: reference; Δt: reference interval duration; n: options; k: correct cardinality, assumed known by the guessing model. Bounds are inclusive.</p>
+    <p class="small muted mt-1">Table S5 of the paper, except the angle floor: the released data and scoring use 10°; the paper's 12° is a typo. y: reference; Δt: reference interval duration; n: options; k: correct cardinality, assumed known by the guessing model. Bounds are inclusive.</p>
   </div>
 </section>
 
