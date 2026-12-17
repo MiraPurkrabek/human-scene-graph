@@ -21,7 +21,7 @@ from qa_format import answer_text, tolerance_text  # noqa: E402
 SRC = Path(sys.argv[1])
 OUT = Path(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)
-QA_FILE = SRC / 'data' / 'Human-Scene-5000-QA-30seq-v5.3.1.compact.jsonl'
+QA_FILE = sorted((SRC / 'data').glob('*.compact.jsonl'))[-1]
 
 # ---------------------------------------------------------------- sequences (Table S1)
 COHORT = """1|Aimee Davis|63lfeb|dance|16:51.3|83|10|234.6|167|33
@@ -137,7 +137,7 @@ for r in rows:
 
 # deterministic order: sequence, schema, time
 qs.sort(key=lambda q: (q['s'], q['c'], q['t'][0] if q['t'] else -1, q['i']))
-explorer = dict(version='5.3.1', roles=ROLES, kinds=KINDS, families=FAMILIES,
+explorer = dict(version='1.0', roles=ROLES, kinds=KINDS, families=FAMILIES,
                 schemas=[dict(id=s[0], name=s[1], family=s[2], type=s[3], perception=s[4], template=s[5]) for s in SCHEMAS],
                 sequences=seqs, questions=qs)
 (OUT / 'questions.json').write_text(json.dumps(explorer, ensure_ascii=False, separators=(',', ':')))

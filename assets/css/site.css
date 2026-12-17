@@ -60,7 +60,7 @@ button { font: inherit; cursor: pointer; }
 }
 .site-header .wrap { display: flex; align-items: center; gap: 24px; min-height: 62px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-weight: 760; letter-spacing: -.03em; font-size: 1.1rem; white-space: nowrap; }
-.brand img { width: 30px; height: 30px; }
+.brand img { width: 36px; height: 36px; margin: -4px 0; }
 .brand b { color: var(--mag-ink); font-weight: inherit; }
 .brand i { color: var(--blue-ink); font-style: normal; }
 .site-nav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
@@ -347,3 +347,19 @@ details.fields summary { cursor: pointer; font-weight: 650; }
 details.fields[open] summary { margin-bottom: 10px; }
 .more-filters { margin-top: 6px; }
 .more-filters summary { cursor: pointer; font-weight: 650; font-size: .9rem; color: var(--blue-ink); padding: 6px 0; }
+
+/* Centered hero (no teaser figure) */
+.hero { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 0; padding: 64px 0 48px; }
+.hero h1 { margin-bottom: 10px; }
+.hero .subtitle { max-width: none; margin: 0 0 22px; }
+.hero .badge.review { margin-bottom: 18px; }
+.hero .authors, .hero .affs, .hero .actions { justify-content: center; }
+.hero .authors { font-size: 1.12rem; gap: 6px 22px; }
+.hero .affs { margin: 10px 0 0; }
+.badge.review { background: var(--panel-mag); color: var(--mag-mid); border-color: #EBD3EE; font-size: .82rem; padding: 4px 11px; border-radius: 999px; }
+@media (max-width: 680px) {
+  .hero { padding: 36px 0 32px; }
+  .hero .actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .hero .actions .btn { justify-content: center; padding-left: 8px; padding-right: 8px; font-size: .88rem; white-space: nowrap; }
+  .hero .actions .btn svg { display: none; }
+}
