@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Agentic workflow · Human-Scene Graph</title>
+<meta name="theme-color" content="#132A3A">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="teaser.css">
+<script type="importmap">{ "imports": { "three": "../assets/vendor/three.module.min.js" } }</script>
+</head>
+<body class="teaser">
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <a class="tbrand" href="../"><img src="../assets/img/mark.svg" alt=""><span><b>Human</b>-<i>Scene</i> Graph</span></a>
+
+  <aside id="chat" aria-live="polite">
+    <div class="chead">
+      <span class="who vlm"><i></i>VLM agent</span>
+      <span class="arrows">⇄</span>
+      <span class="who hsg"><img src="../assets/img/mark.svg" alt="">Human-Scene Graph</span>
+    </div>
+    <div id="pinned" class="pinned"></div>
+    <div id="msgs" class="msgs"></div>
+    <div class="cfoot"><span id="calls">0 tool calls</span><span class="bar"><i id="prog"></i></span></div>
+  </aside>
+
+  <div id="intro" class="intro">
+    <div class="kicker">Question · Human-Scene QA</div>
+    <h1 id="qtext"></h1>
+    <ol id="qopts" class="qopts"></ol>
+  </div>
+
+  <div id="outro" class="outro">
+    <p>Every step is a query on <b class="og">3D geometry</b>: <span class="ob">boxes for objects</span>, <span class="om">22 joints for people</span>.</p>
+    <p class="sub">The VLM reasons and asks; the Human-Scene Graph measures. Every number in the answer comes from the graph.</p>
+  </div>
+
+  <div class="legend">
+    <span><i class="sw obj"></i>object box</span>
+    <span><i class="sw cand"></i>candidate</span>
+    <span><i class="sw hum"></i>person · joints</span>
+    <span><i class="sw meas"></i>measured distance</span>
+  </div>
+</div>
+<script type="module" src="teaser.js"></script>
+</body>
+</html>
