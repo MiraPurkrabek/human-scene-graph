@@ -50,7 +50,7 @@ const T = {
   geo: 22.3,                   // the geometry of one object
   map: 25.0,                   // VLM maps options to IDs, asks for distances
   meas: [27.6, 28.5, 29.4, 30.3],
-  more: 32.0, answer: 33.4, outro: 40.6, end: 47,
+  more: 32.0, answer: 33.4, end: 42.5,
 };
 const MSGS = [
   { t: 6.6, who: 'vlm', text: 'First, what does the scene graph contain?', calls: [[7.8, 'inspect_graph()', 1]] },
@@ -178,8 +178,8 @@ function placeLabels(t) {
 const objs = new Map();     // id → { o, parts, tubes, tubeMat, idx }
 const dist = [];            // per candidate: { A (joint), B (box point), tube, mat, dot }
 let skel, skelMat, jointMeshes = [], ringMat, cornerDots, cornerMat;
-const center = new THREE.Vector3(), focus = new THREE.Vector3();
-let radius = 6;
+const center = new THREE.Vector3(), focus = new THREE.Vector3(), sceneC = new THREE.Vector3(), personC = new THREE.Vector3();
+let radius = 6, sceneR = 10;
 
 function build(it) {
   const frame = it.frames[0], sk = frame.skeletons.find(s => !s.virtual) || frame.skeletons[0];
@@ -221,7 +221,7 @@ function build(it) {
     const dotMat = new THREE.MeshBasicMaterial({ color: P.blueDark, transparent: true, opacity: 0, depthTest: false });
     const dA = new THREE.Mesh(new THREE.SphereGeometry(.03, 14, 10), dotMat); dA.position.copy(best.j); dA.renderOrder = 11;
     const dB = new THREE.Mesh(new THREE.SphereGeometry(.03, 14, 10), dotMat); dB.position.copy(best.q); dB.renderOrder = 11;
-    const ring = new THREE.Mesh(new THREE.SphereGeometry(.075, 16, 12), ringMat); ring.position.copy(best.j); ring.renderOrder = 9;
+    const ring = new THREE.Mesh(new THREE.SphereGeometry(.05, 16, 12), ringMat); ring.position.copy(best.j); ring.renderOrder = 9;
     world.add(dA, dB, ring);
     dist.push({ ...c, A: best.j, B: best.q, joint: best.k, tube, mat, dotMat, ring, geomD: best.d, i });
   });
@@ -250,6 +250,11 @@ function build(it) {
   radius = Math.max(s.x, s.y, s.z * 1.4, 3) * 1.12;
   const d37 = dist.find(d => d.id === ANSWER_ID);
   focus.copy(d37.A).add(d37.B).multiplyScalar(.5);
+  // whole room, and the person alone
+  bounds.getCenter(sceneC); sceneC.z = Math.min(sceneC.z, 1.0);
+  const ss = bounds.getSize(new THREE.Vector3());
+  sceneR = Math.max(ss.x, ss.y, 4) * 1.4;
+  const pb = new THREE.Box3(); J.forEach(j => pb.expandByPoint(j)); pb.getCenter(personC);
 
   /* ---------- labels */
   const top = (o) => new THREE.Vector3(o.center[0], o.center[1], Math.max(...o.corners.map(c => c[2])) + .04);
@@ -330,12 +335,29 @@ function update3D(t) {
 
 const camTarget = new THREE.Vector3();
 const AZ0 = parseFloat(new URLSearchParams(location.search).get('az') || '-0.05');
+// shots: the whole room → the person → the person and the candidates → the measured detail
+const SHOTS = {
+  wide: () => ({ c: sceneC, R: sceneR, el: .85 }),
+  person: () => ({ c: personC, R: 3.8, el: .38 }),
+  mid: () => ({ c: center, R: radius, el: .6 }),
+  detail: () => ({ c: focus, R: radius * .58, el: .5 }),
+};
+const CUTS = [[0, 'wide'], [14.6, 'wide'], [16.6, 'person'], [18.6, 'person'], [21.0, 'mid'], [33.6, 'mid'], [37.0, 'detail']];
+const tmpC = new THREE.Vector3();
+function shotAt(t) {
+  let i = CUTS.length - 1;
+  for (let k = 0; k < CUTS.length - 1; k++) if (t < CUTS[k + 1][0]) { i = k; break; }
+  const a = SHOTS[CUTS[i][1]](), nx = CUTS[i + 1];
+  if (!nx) return a;
+  const b = SHOTS[nx[1]](), k = ease((t - CUTS[i][0]) / (nx[0] - CUTS[i][0]));
+  return { c: tmpC.copy(a.c).lerp(b.c, k), R: a.R * Math.pow(b.R / a.R, k), el: a.el + (b.el - a.el) * k };
+}
 function updateCamera(t, clock) {
-  const zoom = .55 * ramp(t, T.answer + .3, 3.2) * (1 - ramp(t, T.outro + 1, 4));
+  const sh = shotAt(t);
   const az = AZ0 + (t - 31) * (2 * Math.PI / 110);                     // a slow half turn per loop
-  const el = .6 - .1 * zoom;
-  const R = radius * (portrait ? 1.05 / Math.min(1, camera.aspect * 1.35) : 1) * (1 - .55 * zoom);
-  camTarget.copy(center).lerp(focus, zoom);
+  const el = sh.el;
+  const R = sh.R * (portrait ? 1.05 / Math.min(1, camera.aspect * 1.35) : 1);
+  camTarget.copy(sh.c);
   camera.position.set(camTarget.x + R * Math.cos(el) * Math.cos(az), camTarget.y + R * Math.cos(el) * Math.sin(az), camTarget.z + R * Math.sin(el));
   camera.lookAt(camTarget);
 }
@@ -389,7 +411,7 @@ function updateChat(t) {
   $('chat').style.opacity = (fadeAll(t) * (1 - .0)).toFixed(3);
 }
 
-/* ================================================================ intro / outro */
+/* ================================================================ intro */
 function setupCards() {
   $('qtext').innerHTML = QUESTION;
   $('qopts').innerHTML = OPTIONS.map(([l, s]) => `<li><b>${l}</b><span>${esc(s)}</span></li>`).join('');
@@ -402,9 +424,6 @@ function updateCards(t) {
   intro.querySelectorAll('li').forEach((li, i) => li.classList.toggle('on', t >= 1.6 + i * .45));
   $('pinned').classList.toggle('on', t >= T.pin);
   $('pinned').querySelectorAll('.opts span').forEach(s => s.classList.toggle('ok', t >= T.answer && s.dataset.l === CORRECT));
-  const oo = win(t, T.outro, T.end - 1.2, .8);
-  const outro = $('outro'); outro.style.opacity = oo.toFixed(3);
-  outro.style.transform = `translate(-50%, -50%) translateY(${(8 * (1 - ramp(t, T.outro, .8))).toFixed(1)}px)`;
   veil.style.opacity = Math.max(1 - ramp(t, 0, .9), ramp(t, T.end - .7, .7)).toFixed(3);
 }
 
