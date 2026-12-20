@@ -446,6 +446,8 @@ addEventListener('keydown', e => {
   if (e.code === 'ArrowLeft') seek(-2);
 });
 if (paused) pausedAt = offset;
+// for frame-exact video export: hold the clock at a given time
+window.__setTime = (t) => { paused = true; pausedAt = t; };
 
 function frame() {
   const clock = Math.max(0, now());
